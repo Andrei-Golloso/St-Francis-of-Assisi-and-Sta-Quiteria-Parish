@@ -1,8 +1,49 @@
+import { useEffect, useState } from 'react';
 import ParishImage from './components/ParishImage';
-import { VERIFIED_MEDIA } from './data/verifiedMedia';
+import {
+  getManilaTodayISO,
+  isSupabaseConfigured,
+  supabase,
+} from './lib/supabase';
+import type { MassSchedule } from './types/parish';
 
 export function App() {
-  const totalAssets = Object.keys(VERIFIED_MEDIA).length;
+  const [schedules, setSchedules] = useState<MassSchedule[]>([]);
+  const [rlsBlockedVerified, setRlsBlockedVerified] = useState<boolean | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!isSupabaseConfigured) return;
+
+    async function verifyDatabaseLayer() {
+      const { data: scheduleRows, error: scheduleError } = await supabase
+        .from('mass_schedules')
+        .select('*')
+        .eq('is_active', true)
+        .order('day_order', { ascending: true })
+        .order('sort_minutes', { ascending: true });
+
+      if (scheduleError) {
+        setErrorMessage(scheduleError.message);
+      } else {
+        setSchedules(scheduleRows ?? []);
+      }
+
+      // Confirm anonymous SELECT on mass_intentions PII is blocked by RLS
+      const { data: leakedRows, error: rlsError } = await supabase
+        .from('mass_intentions')
+        .select('id')
+        .limit(1);
+
+      if (rlsError || !leakedRows || leakedRows.length === 0) {
+        setRlsBlockedVerified(true);
+      } else {
+        setRlsBlockedVerified(false);
+      }
+    }
+
+    void verifyDatabaseLayer();
+  }, []);
 
   return (
     <div className="min-h-screen bg-parchment text-charcoal">
@@ -19,56 +60,62 @@ export function App() {
               St. Francis of Assisi and Sta. Quiteria Parish
             </h1>
             <p className="text-xs text-charcoal-muted">
-              Diocese of Kalookan · 28 Tullahan Road, Brgy. 162, Baesa / Sta. Quiteria, Caloocan City
+              Diocese of Kalookan · Asia/Manila Date: {getManilaTodayISO()}
             </p>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-6 py-10">
-        <div className="overflow-hidden rounded-2xl border border-sandstone bg-linen shadow-editorial">
-          <div className="aspect-[16/9] max-h-[420px] w-full overflow-hidden">
-            <ParishImage
-              mediaId="hero-facade"
-              className="h-full w-full"
-              imgClassName="h-full w-full object-cover"
-              priority
-            />
-          </div>
+      <main className="mx-auto max-w-5xl space-y-6 px-6 py-10">
+        <div className="rounded-2xl border border-sandstone bg-linen p-6 shadow-editorial sm:p-8">
+          <span className="inline-flex items-center rounded-full bg-tullahan-tint px-3 py-1 text-xs font-medium text-tullahan">
+            Wave 1 · Commit 2 Active — Hardened Supabase Schema &amp; RLS Layer
+          </span>
+          <h2 className="mt-3 text-3xl font-semibold text-umber">
+            Supabase Security &amp; 2025/2026 Mass Schedule Verification
+          </h2>
 
-          <div className="p-6 sm:p-8">
-            <span className="inline-flex items-center rounded-full bg-tullahan-tint px-3 py-1 text-xs font-medium text-tullahan">
-              Wave 1 · Commit 1 Active — Foundation, Security Headers &amp; Verified Media
-            </span>
-            <h2 className="mt-3 text-3xl font-semibold text-umber">
-              Parish Web Application Foundation Ready
-            </h2>
-            <p className="editorial-measure mt-3 text-sm text-charcoal-muted sm:text-base">
-              Vite, React 18, TypeScript, Tailwind editorial tokens, Vercel CSP security headers,
-              and the {totalAssets}-file audited parish media manifest are configured and building cleanly.
-            </p>
-
-            <div className="mt-6 grid gap-4 sm:grid-cols-3">
+          {!isSupabaseConfigured ? (
+            <div className="mt-4 rounded-xl border border-gold bg-gold-tint p-4 text-sm text-umber">
+              Set <code className="font-semibold">VITE_SUPABASE_URL</code> and{' '}
+              <code className="font-semibold">VITE_SUPABASE_ANON_KEY</code> in your{' '}
+              <code className="font-semibold">.env</code> file (and Vercel Project Settings) after
+              running <code className="font-semibold">supabase/migrations/001_initial_secure_schema.sql</code>.
+            </div>
+          ) : errorMessage ? (
+            <div className="mt-4 rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-900">
+              Database connection check returned: {errorMessage}
+            </div>
+          ) : (
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <div className="rounded-xl border border-sandstone bg-parchment p-4">
-                <p className="text-xs font-semibold text-umber">Editorial System</p>
-                <p className="mt-1 text-sm text-charcoal-muted">
-                  Cormorant Garamond &amp; Plus Jakarta Sans on Warm Parchment (#FBF8F3)
+                <p className="text-xs font-semibold text-umber">Active 2025/2026 Schedules</p>
+                <p className="mt-1 text-2xl font-semibold text-tullahan">
+                  {schedules.length} Verified Rows
+                </p>
+                <p className="mt-1 text-xs text-charcoal-muted">
+                  English Masses:{' '}
+                  {schedules
+                    .filter((row) => row.language === 'English')
+                    .map((row) => `${row.day_group} ${row.mass_time}`)
+                    .join(', ') || 'Loading...'}
                 </p>
               </div>
               <div className="rounded-xl border border-sandstone bg-parchment p-4">
-                <p className="text-xs font-semibold text-umber">Transport &amp; CSP</p>
-                <p className="mt-1 text-sm text-charcoal-muted">
-                  vercel.json active with X-Frame-Options DENY &amp; strict Supabase CSP
+                <p className="text-xs font-semibold text-umber">RA 10173 PII Isolation (RLS)</p>
+                <p className="mt-1 text-2xl font-semibold text-tullahan">
+                  {rlsBlockedVerified === null
+                    ? 'Checking...'
+                    : rlsBlockedVerified
+                      ? 'Public SELECT Blocked'
+                      : 'Check RLS Policy'}
                 </p>
-              </div>
-              <div className="rounded-xl border border-sandstone bg-parchment p-4">
-                <p className="text-xs font-semibold text-umber">Verified Media Manifest</p>
-                <p className="mt-1 text-sm text-charcoal-muted">
-                  {totalAssets} audited parish photos mapped with SVG architectural fallback
+                <p className="mt-1 text-xs text-charcoal-muted">
+                  Mass intention records are isolated behind lookup_intention_receipt() RPC
                 </p>
               </div>
             </div>
-          </div>
+          )}
         </div>
       </main>
     </div>
