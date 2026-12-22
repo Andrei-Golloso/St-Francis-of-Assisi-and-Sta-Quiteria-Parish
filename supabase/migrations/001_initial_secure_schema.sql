@@ -377,3 +377,18 @@ VALUES
     true
   )
 ON CONFLICT (id) DO NOTHING;
+-- ----------------------------------------------------------------------------
+-- 8. Least-Privilege Role Grants (RLS enforces row-level & PII security)
+-- ----------------------------------------------------------------------------
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+
+GRANT SELECT ON public.mass_schedules TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE ON public.mass_schedules TO authenticated;
+
+GRANT SELECT ON public.announcements TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE ON public.announcements TO authenticated;
+
+GRANT INSERT ON public.mass_intentions TO anon, authenticated;
+GRANT SELECT, UPDATE, DELETE ON public.mass_intentions TO authenticated;
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.staff_profiles TO authenticated;

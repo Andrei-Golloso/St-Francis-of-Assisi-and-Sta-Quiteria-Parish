@@ -167,18 +167,27 @@ export interface Database {
         Relationships: [];
       };
     };
-    Views: Record<string, never>;
+    Views: {
+      [_ in never]: never;
+    };
     Functions: {
       is_active_parish_staff: {
-        Args: Record<PropertyKey, never>;
+        Args: Record<string, never>;
         Returns: boolean;
       };
       lookup_intention_receipt: {
-        Args: LookupIntentionReceiptArgs;
+        Args: {
+          p_reference_code: string;
+          p_requestor_contact: string;
+        };
         Returns: IntentionReceiptRecord[];
       };
     };
-    Enums: Record<string, never>;
-    CompositeTypes: Record<string, never>;
+    Enums: {
+      [_ in never]: never;
+    };
+    CompositeTypes: {
+      [_ in never]: never;
+    };
   };
 }
