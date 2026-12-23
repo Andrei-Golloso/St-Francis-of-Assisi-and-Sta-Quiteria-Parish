@@ -1,36 +1,53 @@
-import { MapPin, Calendar, Church, Sparkles, BookOpen } from 'lucide-react';
+import { MapPin, Calendar, Church, Sparkles, BookOpen, Archive } from 'lucide-react';
 import { PARISH_INFO } from '../data/parishDirectory';
+import {
+  HISTORY_ARCHIVE_MEDIA,
+  VERIFIED_MEDIA,
+  type ParishMediaId,
+} from '../data/verifiedMedia';
 
-const TIMELINE_MILESTONES = [
+interface MilestoneItem {
+  era: string;
+  title: string;
+  detail: string;
+  mediaId?: ParishMediaId;
+}
+
+const TIMELINE_MILESTONES: MilestoneItem[] = [
   {
     era: 'Spanish Colonial Era (1565 onward)',
     title: 'Arrival of Missionary Orders & Early Tullahan Devotion',
     detail:
       'Following the arrival of the Augustinians (1565), Franciscans (1577), Jesuits (1581), Dominicans (1587), Augustinian Recollects (1606), and Benedictines, Catholic faith took root across Manila and its northern outskirts. While no single order is recorded as bringing devotion to Sta. Quiteria to the Tullahan district, local tradition remembers her miraculous de vestir image being discovered floating in the Tullahan River.',
+    mediaId: 'gallery-06-stained-glass-quiteria',
   },
   {
     era: 'Pre-1979 Chapel Era',
     title: 'Ang Kapilya ni Sta. Quiteria by the Tullahan River',
     detail:
       'A humble wooden chapel facing the Tullahan River was built in honor of Sta. Quiteria near where the image was found. At the time, Mass was celebrated only once every Sunday by visiting priests from Our Lady of Angels Seminary (Bagbag), St. Vincent Seminary (Tandang Sora), and St. Joseph the Worker Parish (Balintawak).',
+    mediaId: 'about-church-facade',
   },
   {
     era: 'Pilgrimage & Devotional Heritage',
     title: 'Testimonies of Healing & Vestment Offerings',
     detail:
       'Even before regular pastoral assignment, pilgrims traveled from across the Philippines to venerate Sta. Quiteria. Devotees recounted dreams in which the saint requested vestments with exact measurements—leading to over forty ornate garments offered in thanksgiving—alongside enduring testimonies of healing from serious illness.',
+    mediaId: 'feast-sta-quiteria-venerated',
   },
   {
-    era: 'September 11, 1979',
-    title: 'Canonical Establishment of the Parish',
+    era: 'September 11, 1979 & May 10, 1981',
+    title: 'Canonical Establishment & Solemn Consecration',
     detail:
-      'The community was formally established as St. Francis of Assisi and Sta. Quiteria Parish on September 11, 1979, uniting devotion to Sta. Quiteria (feast day May 22) and St. Francis of Assisi (feast day October 4) along Tullahan Road, Brgy. 162, Baesa / Sta. Quiteria, Caloocan City.',
+      'Formally established as St. Francis of Assisi and Sta. Quiteria Parish on September 11, 1979, the parish church was solemnly consecrated on May 10, 1981 by Jaime Cardinal Sin, D.D., uniting devotion to Sta. Quiteria (May 22) and St. Francis of Assisi (October 4) along Tullahan Road, Baesa / Sta. Quiteria, Caloocan City.',
+    mediaId: 'history-consecration-plaque',
   },
   {
     era: 'Diocese of Kalookan · MSC Administration',
-    title: 'Continuing Pastoral Mission & Preservation',
+    title: 'Continuing Pastoral Mission & Jubilee Heritage',
     detail:
-      'Today, under the Roman Catholic Diocese of Kalookan (Vicariate of the Sacred Heart of Jesus) and administered by the Missionaries of the Sacred Heart (MSC), the parish continues its liturgical and charitable mission while preserving the historic old chapel as a dignified temporary resting place for the departed.',
+      'Under the Roman Catholic Diocese of Kalookan (Vicariate of the Sacred Heart of Jesus) and administered by the Missionaries of the Sacred Heart (MSC), the parish was designated a Jubilee of Mercy Pilgrim Church in 2016 and preserves the historic old chapel as a dignified temporary resting place for the departed.',
+    mediaId: 'history-pilgrim-decree',
   },
 ];
 
@@ -87,7 +104,7 @@ export default function History() {
         </div>
       </section>
 
-      {/* Chronological Milestones */}
+      {/* Chronological Milestones with Verified Parish Photos */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 text-tullahan">
           <BookOpen className="h-5 w-5" aria-hidden="true" />
@@ -96,20 +113,71 @@ export default function History() {
           </h2>
         </div>
 
-        <div className="space-y-4">
-          {TIMELINE_MILESTONES.map((item) => (
-            <article
-              key={item.title}
-              className="rounded-2xl border border-sandstone bg-linen p-6 shadow-editorial"
+        <div className="space-y-6">
+          {TIMELINE_MILESTONES.map((item) => {
+            const media = item.mediaId ? VERIFIED_MEDIA[item.mediaId] : null;
+            return (
+              <article
+                key={item.title}
+                className="grid gap-6 rounded-2xl border border-sandstone bg-linen p-6 shadow-editorial lg:grid-cols-12 lg:items-center"
+              >
+                <div className={media ? 'space-y-2 lg:col-span-7' : 'space-y-2 lg:col-span-12'}>
+                  <span className="inline-block rounded-full bg-tullahan-tint px-3 py-1 text-xs font-semibold text-tullahan">
+                    {item.era}
+                  </span>
+                  <h3 className="font-editorial text-2xl font-semibold text-umber">{item.title}</h3>
+                  <p className="text-sm leading-relaxed text-charcoal">{item.detail}</p>
+                </div>
+
+                {media && (
+                  <figure className="overflow-hidden rounded-xl border border-sandstone bg-parchment lg:col-span-5">
+                    <img
+                      src={media.src}
+                      alt={media.alt}
+                      width={media.width}
+                      height={media.height}
+                      loading="lazy"
+                      className="aspect-[4/3] w-full object-cover"
+                    />
+                    <figcaption className="px-3.5 py-2.5 text-xs text-charcoal-muted">
+                      {media.caption}
+                    </figcaption>
+                  </figure>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Parish Historical Archives */}
+      <section className="space-y-6">
+        <div className="flex items-center gap-2 text-tullahan">
+          <Archive className="h-5 w-5" aria-hidden="true" />
+          <h2 className="font-editorial text-3xl font-semibold text-umber">
+            Parish Historical Artifacts &amp; Records
+          </h2>
+        </div>
+
+        <div className="grid gap-6 sm:grid-cols-2">
+          {HISTORY_ARCHIVE_MEDIA.map((artifact) => (
+            <figure
+              key={artifact.id}
+              className="overflow-hidden rounded-2xl border border-sandstone bg-linen shadow-editorial"
             >
-              <span className="inline-block rounded-full bg-tullahan-tint px-3 py-1 text-xs font-semibold text-tullahan">
-                {item.era}
-              </span>
-              <h3 className="mt-2 font-editorial text-2xl font-semibold text-umber">
-                {item.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-charcoal">{item.detail}</p>
-            </article>
+              <img
+                src={artifact.src}
+                alt={artifact.alt}
+                width={artifact.width}
+                height={artifact.height}
+                loading="lazy"
+                className="aspect-[4/3] w-full object-cover"
+              />
+              <figcaption className="space-y-1 p-4">
+                <p className="font-editorial text-lg font-semibold text-umber">{artifact.title}</p>
+                <p className="text-xs leading-relaxed text-charcoal-muted">{artifact.caption}</p>
+              </figcaption>
+            </figure>
           ))}
         </div>
       </section>
