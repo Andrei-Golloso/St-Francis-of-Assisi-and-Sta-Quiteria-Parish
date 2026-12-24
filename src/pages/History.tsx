@@ -1,7 +1,6 @@
 import { MapPin, Calendar, Church, Sparkles, BookOpen } from 'lucide-react';
 import { PARISH_INFO } from '../data/parishDirectory';
 import {
-  HISTORY_ARCHIVE_MEDIA,
   VERIFIED_MEDIA,
   type ParishMediaId,
 } from '../data/verifiedMedia';
