@@ -260,8 +260,7 @@ export default function Home({ schedules, announcements }: HomeProps) {
               Sanctuary &amp; Parish Grounds
             </h2>
             <p className="mt-1 text-sm text-charcoal-muted">
-              Select any photograph to inspect the carved wooden retablo, stained-glass rose window,
-              and sacred shrines.
+              Explore photographs of the parish sanctuary, sacred images, and church grounds.
             </p>
           </div>
           <Link

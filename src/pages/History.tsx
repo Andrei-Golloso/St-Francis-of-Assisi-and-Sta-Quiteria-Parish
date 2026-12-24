@@ -1,4 +1,4 @@
-import { MapPin, Calendar, Church, Sparkles, BookOpen, Archive } from 'lucide-react';
+import { MapPin, Calendar, Church, Sparkles, BookOpen } from 'lucide-react';
 import { PARISH_INFO } from '../data/parishDirectory';
 import {
   HISTORY_ARCHIVE_MEDIA,
@@ -166,46 +166,13 @@ export default function History() {
                       className="aspect-[4/3] w-full object-cover"
                     />
                     <figcaption className="px-3.5 py-2.5 text-xs text-charcoal-muted">
-                      Local asset ({media.src}) — verify artifact details with parish office.
+                      {media.caption}
                     </figcaption>
                   </figure>
                 )}
               </article>
             );
           })}
-        </div>
-      </section>
-
-      <section className="space-y-6">
-        <div className="flex items-center gap-2 text-tullahan">
-          <Archive className="h-5 w-5" aria-hidden="true" />
-          <h2 className="font-editorial text-3xl font-semibold text-umber">
-            Local Repository Archive Photos (Pending Secretariat Sign-Off)
-          </h2>
-        </div>
-
-        <div className="grid gap-6 sm:grid-cols-2">
-          {HISTORY_ARCHIVE_MEDIA.map((artifact) => (
-            <figure
-              key={artifact.id}
-              className="overflow-hidden rounded-2xl border border-sandstone bg-linen shadow-editorial"
-            >
-              <img
-                src={artifact.src}
-                alt={artifact.alt}
-                width={artifact.width}
-                height={artifact.height}
-                loading="lazy"
-                className="aspect-[4/3] w-full object-cover"
-              />
-              <figcaption className="space-y-1 p-4">
-                <p className="font-editorial text-lg font-semibold text-umber">{artifact.title}</p>
-                <p className="text-xs leading-relaxed text-charcoal-muted">
-                  Asset: {artifact.src} · Confirm inscription/dates with SFASQP office.
-                </p>
-              </figcaption>
-            </figure>
-          ))}
         </div>
       </section>
     </div>
