@@ -10,43 +10,49 @@ interface MilestoneItem {
   era: string;
   title: string;
   detail: string;
+  sourceNote: string;
   mediaId?: ParishMediaId;
 }
 
 const TIMELINE_MILESTONES: MilestoneItem[] = [
   {
-    era: 'Spanish Colonial Era (1565 onward)',
-    title: 'Arrival of Missionary Orders & Early Tullahan Devotion',
+    era: '1565 onward (Historical Context)',
+    title: 'Missionary Orders & Early Devotion in Tullahan',
     detail:
-      'Following the arrival of the Augustinians (1565), Franciscans (1577), Jesuits (1581), Dominicans (1587), Augustinian Recollects (1606), and Benedictines, Catholic faith took root across Manila and its northern outskirts. While no single order is recorded as bringing devotion to Sta. Quiteria to the Tullahan district, local tradition remembers her miraculous de vestir image being discovered floating in the Tullahan River.',
+      'Catholic missionary orders arrived in the Philippines beginning with OSA (1565), followed by OFM (1577), SJ (1581), OP (1587), OAR (1606), and OSB a decade later. Diocesan records note it remains unclear which order first introduced devotion to Sta. Quiteria in the Tullahan district, while local tradition recalls her image found floating in the Tullahan River.',
+    sourceNote: 'Source: Diocese of Kalookan Parish Profile',
     mediaId: 'gallery-06-stained-glass-quiteria',
   },
   {
     era: 'Pre-1979 Chapel Era',
-    title: 'Ang Kapilya ni Sta. Quiteria by the Tullahan River',
+    title: 'Ang Kapilya ni Sta. Quiteria',
     detail:
-      'A humble wooden chapel facing the Tullahan River was built in honor of Sta. Quiteria near where the image was found. At the time, Mass was celebrated only once every Sunday by visiting priests from Our Lady of Angels Seminary (Bagbag), St. Vincent Seminary (Tandang Sora), and St. Joseph the Worker Parish (Balintawak).',
-    mediaId: 'about-church-facade',
+      'A wooden chapel facing the Tullahan River was built in honor of Sta. Quiteria. Early on, Mass was celebrated once every Sunday with visiting priests from Our Lady of Angels Seminary (Bagbag), St. Vincent Seminary (Tandang Sora), and St. Joseph the Worker (Balintawak).',
+    sourceNote: 'Source: Diocese of Kalookan Parish Profile',
+    mediaId: 'exterior-facade',
   },
   {
-    era: 'Pilgrimage & Devotional Heritage',
-    title: 'Testimonies of Healing & Vestment Offerings',
+    era: 'Devotional Tradition',
+    title: 'Pilgrims, Vestments & Local Accounts',
     detail:
-      'Even before regular pastoral assignment, pilgrims traveled from across the Philippines to venerate Sta. Quiteria. Devotees recounted dreams in which the saint requested vestments with exact measurements—leading to over forty ornate garments offered in thanksgiving—alongside enduring testimonies of healing from serious illness.',
+      'Devotees from across the country visited the chapel sharing accounts of healing and answered prayers, including dreams requesting vestments and resulting in more than forty garments offered to the patroness. The old chapel was later refurbished to serve as a temporary resting place for the departed.',
+    sourceNote: 'Source: Diocese of Kalookan Parish Profile',
     mediaId: 'feast-sta-quiteria-venerated',
   },
   {
-    era: 'September 11, 1979 & May 10, 1981',
-    title: 'Canonical Establishment & Solemn Consecration',
+    era: 'September 11, 1979',
+    title: 'Parish Establishment',
     detail:
-      'Formally established as St. Francis of Assisi and Sta. Quiteria Parish on September 11, 1979, the parish church was solemnly consecrated on May 10, 1981 by Jaime Cardinal Sin, D.D., uniting devotion to Sta. Quiteria (May 22) and St. Francis of Assisi (October 4) along Tullahan Road, Baesa / Sta. Quiteria, Caloocan City.',
-    mediaId: 'history-consecration-plaque',
+      'St. Francis of Assisi and Sta. Quiteria Parish was established on September 11, 1979 along Tullahan Road, Baesa / Brgy. 162, Caloocan City, celebrating Sta. Quiteria (May 22) and St. Francis of Assisi (October 4).',
+    sourceNote: 'Source: Diocese of Kalookan Directory & DOK Clergy List',
+    mediaId: 'about-sanctuary-altar',
   },
   {
-    era: 'Diocese of Kalookan · MSC Administration',
-    title: 'Continuing Pastoral Mission & Jubilee Heritage',
+    era: 'Current Pastoral Care',
+    title: 'Diocese of Kalookan · MSC Administration',
     detail:
-      'Under the Roman Catholic Diocese of Kalookan (Vicariate of the Sacred Heart of Jesus) and administered by the Missionaries of the Sacred Heart (MSC), the parish was designated a Jubilee of Mercy Pilgrim Church in 2016 and preserves the historic old chapel as a dignified temporary resting place for the departed.',
+      'Listed under the Roman Catholic Diocese of Kalookan with Rev. Fr. Ramel A. Tapales, MSC as Parish Priest.',
+    sourceNote: 'Source: Diocese of Kalookan Clergy Directory (dok-clergy)',
     mediaId: 'history-pilgrim-decree',
   },
 ];
@@ -54,22 +60,42 @@ const TIMELINE_MILESTONES: MilestoneItem[] = [
 export default function History() {
   return (
     <div className="mx-auto max-w-6xl space-y-12 px-4 py-12 sm:px-6 lg:px-8">
-      {/* Header */}
       <header className="space-y-4 border-b border-sandstone pb-8">
         <p className="text-xs font-semibold uppercase tracking-wider text-tullahan">
-          Parish Heritage &amp; Chronicle · Diocese of Kalookan
+          Parish Profile &amp; Sources · Diocese of Kalookan
         </p>
         <h1 className="font-editorial text-4xl font-semibold text-umber sm:text-5xl">
           History of {PARISH_INFO.officialName}
         </h1>
         <p className="max-w-3xl text-base leading-relaxed text-charcoal-muted">
-          From a humble wooden riverside chapel along the Tullahan River to a vibrant parish
-          community established on September 11, 1979 under the Vicariate of the Sacred Heart of
-          Jesus.
+          Reference:{' '}
+          <a
+            href="https://dioceseofkalookan.ph/dok-st-francis-of-assisi-and-sta-quiteria-parish/"
+            target="_blank"
+            rel="noreferrer"
+            className="underline hover:text-umber"
+          >
+            Diocese of Kalookan Parish Directory
+          </a>{' '}
+          and{' '}
+          <a
+            href="https://dioceseofkalookan.ph/dok-clergy/"
+            target="_blank"
+            rel="noreferrer"
+            className="underline hover:text-umber"
+          >
+            DOK Clergy List
+          </a>
+          .
         </p>
+        <blockquote className="border-l-2 border-gold pl-4 font-editorial text-lg italic text-umber">
+          &ldquo;Lord, make me an instrument of your peace.&rdquo;
+          <footer className="mt-1 not-italic text-xs font-medium text-charcoal-muted">
+            &mdash; St. Francis of Assisi
+          </footer>
+        </blockquote>
       </header>
 
-      {/* Official Parish Facts Grid */}
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-2xl border border-sandstone bg-linen p-5">
           <Calendar className="h-5 w-5 text-tullahan" aria-hidden="true" />
@@ -79,37 +105,36 @@ export default function History() {
 
         <div className="rounded-2xl border border-sandstone bg-linen p-5">
           <Sparkles className="h-5 w-5 text-tullahan" aria-hidden="true" />
-          <p className="mt-3 text-xs font-semibold text-charcoal-muted">Patronal Feast Days</p>
+          <p className="mt-3 text-xs font-semibold text-charcoal-muted">Feast Days</p>
           <p className="mt-1 font-editorial text-lg font-semibold text-umber">
             May 22 · Sta. Quiteria
             <br />
-            Oct 4 · St. Francis of Assisi
+            Oct 4 · St. Francis
           </p>
         </div>
 
         <div className="rounded-2xl border border-sandstone bg-linen p-5">
           <Church className="h-5 w-5 text-tullahan" aria-hidden="true" />
-          <p className="mt-3 text-xs font-semibold text-charcoal-muted">Pastoral Administration</p>
+          <p className="mt-3 text-xs font-semibold text-charcoal-muted">Parish Priest</p>
           <p className="mt-1 font-editorial text-lg font-semibold text-umber">
-            Missionaries of the Sacred Heart (MSC)
+            Rev. Fr. Ramel A. Tapales, MSC
           </p>
         </div>
 
         <div className="rounded-2xl border border-sandstone bg-linen p-5">
           <MapPin className="h-5 w-5 text-tullahan" aria-hidden="true" />
-          <p className="mt-3 text-xs font-semibold text-charcoal-muted">Location &amp; Vicariate</p>
+          <p className="mt-3 text-xs font-semibold text-charcoal-muted">Address</p>
           <p className="mt-1 text-sm font-medium text-umber">
-            Tullahan Rd., Brgy. 162, Baesa / Sta. Quiteria, Caloocan City
+            Tullahan Rd., Brgy. 162, Baesa, Caloocan City
           </p>
         </div>
       </section>
 
-      {/* Chronological Milestones with Verified Parish Photos */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 text-tullahan">
           <BookOpen className="h-5 w-5" aria-hidden="true" />
           <h2 className="font-editorial text-3xl font-semibold text-umber">
-            Historical Milestones (1979–Present)
+            Chronicle &amp; Notes
           </h2>
         </div>
 
@@ -127,6 +152,7 @@ export default function History() {
                   </span>
                   <h3 className="font-editorial text-2xl font-semibold text-umber">{item.title}</h3>
                   <p className="text-sm leading-relaxed text-charcoal">{item.detail}</p>
+                  <p className="text-xs text-charcoal-muted">{item.sourceNote}</p>
                 </div>
 
                 {media && (
@@ -140,7 +166,7 @@ export default function History() {
                       className="aspect-[4/3] w-full object-cover"
                     />
                     <figcaption className="px-3.5 py-2.5 text-xs text-charcoal-muted">
-                      {media.caption}
+                      Local asset ({media.src}) — verify artifact details with parish office.
                     </figcaption>
                   </figure>
                 )}
@@ -150,12 +176,11 @@ export default function History() {
         </div>
       </section>
 
-      {/* Parish Historical Archives */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 text-tullahan">
           <Archive className="h-5 w-5" aria-hidden="true" />
           <h2 className="font-editorial text-3xl font-semibold text-umber">
-            Parish Historical Artifacts &amp; Records
+            Local Repository Archive Photos (Pending Secretariat Sign-Off)
           </h2>
         </div>
 
@@ -175,41 +200,13 @@ export default function History() {
               />
               <figcaption className="space-y-1 p-4">
                 <p className="font-editorial text-lg font-semibold text-umber">{artifact.title}</p>
-                <p className="text-xs leading-relaxed text-charcoal-muted">{artifact.caption}</p>
+                <p className="text-xs leading-relaxed text-charcoal-muted">
+                  Asset: {artifact.src} · Confirm inscription/dates with SFASQP office.
+                </p>
               </figcaption>
             </figure>
           ))}
         </div>
-      </section>
-
-      {/* Official Diocesan Chronicle Excerpt */}
-      <section className="rounded-2xl border border-gold/40 bg-parchment p-6 sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-wider text-tullahan">
-          Diocese of Kalookan Parish Chronicle
-        </p>
-        <h2 className="mt-1 font-editorial text-2xl font-semibold text-umber">
-          Ang Kapilya ni Sta. Quiteria (1979–2018)
-        </h2>
-        <div className="mt-4 space-y-4 text-sm leading-relaxed text-charcoal">
-          <p>
-            Ayon sa kasaysayan ng parokya, isang kapilyang gawa sa kahoy na nakaharap sa Tullahan
-            River ang unang itinayo sa karangalan ni Sta. Quiteria—kung saan ayon sa matandang
-            kwento ay natagpuan ang kanyang imahe na palutang-lutang sa ilog. Noon, isang beses
-            lamang tuwing Linggo idinaraos ang Banal na Misa sa tulong ng mga paring nagmumula sa
-            Our Lady of Angels Seminary (Bagbag), St. Vincent Seminary (Tandang Sora), at St. Joseph
-            the Worker Parish (Balintawak).
-          </p>
-          <p>
-            Sa kabila ng kakulangan sa regular na pangangalagang pastoral noon, dinarayo na ng mga
-            deboto mula sa iba’t ibang panig ng bansa ang kapilya dahil sa maraming patotoo ng
-            kagalingan at himala. Mahigit apatnapung makukulay at magagarang damit ang naipon para sa
-            patrona mula sa mga debotong naghahandog bilang pasasalamat. Sa kasalukuyan, ang lumang
-            kapilya ay inayos at pinaganda upang magsilbing pansamantalang himlayan ng mga yumao.
-          </p>
-        </div>
-        <p className="mt-4 text-xs text-charcoal-muted">
-          Source: Roman Catholic Diocese of Kalookan Parish Directory (dioceseofkalookan.ph)
-        </p>
       </section>
     </div>
   );
