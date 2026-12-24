@@ -265,6 +265,7 @@ export const VERIFIED_MEDIA: Record<ParishMediaId, ParishMediaItem> = {
     title: 'Octagonal Cupola Dome and Nave Wall',
     alt: 'Exterior architectural view of the octagonal green-domed cupola rising above the side nave wall',
     caption: 'Octagonal green-domed cupola above the parish sanctuary',
+    historyArchiveOnly: true,
   },
   'gallery-10-nave-main-doors': {
     id: 'gallery-10-nave-main-doors',
@@ -278,7 +279,7 @@ export const VERIFIED_MEDIA: Record<ParishMediaId, ParishMediaItem> = {
   },
   'gallery-11-consecration-plaque-1981': {
     id: 'gallery-11-consecration-plaque-1981',
-    src: '/images/gallery/gallery-11-consecration-plaque-1981.jpg',
+    src: '/images/sections/history-consecration-plaque.jpg',
     width: 960,
     height: 720,
     category: 'gallery',

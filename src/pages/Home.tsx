@@ -59,11 +59,6 @@ export default function Home({ schedules, announcements }: HomeProps) {
               St. Francis of Assisi and Sta. Quiteria Parish
             </h1>
 
-            <p className="editorial-measure text-base leading-relaxed text-parchment/90 sm:text-lg">
-              A Pilgrim Church along Tullahan Road in Baesa, Caloocan City—uniting Franciscan
-              simplicity and peace with centuries-old devotion to Sta. Quiteria, Virgin and Martyr.
-            </p>
-
             <div className="flex flex-wrap gap-3 pt-1">
               <Link
                 to="/schedules"
