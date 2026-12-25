@@ -107,8 +107,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-parchment/15 px-4 py-4 text-center text-xs text-parchment/70">
-        © {new Date().getFullYear()} {PARISH_INFO.officialName} · {PARISH_INFO.diocese}. All times
-        in Philippine Standard Time (Asia/Manila).
+        © {new Date().getFullYear()} {PARISH_INFO.officialName} · {PARISH_INFO.diocese}.
       </div>
     </footer>
   );
