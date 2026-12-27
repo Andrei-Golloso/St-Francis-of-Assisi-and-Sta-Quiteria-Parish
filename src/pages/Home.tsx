@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import {useState, useEffect} from 'react';
 import { Link } from 'react-router-dom';
 import {
   Calendar,
@@ -24,6 +24,44 @@ interface HomeProps {
 
 export default function Home({ schedules, announcements }: HomeProps) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  /* LIGHTBOX_KEYBOARD_NAV */
+  useEffect(() => {
+    if (lightboxIndex === null || PUBLIC_GALLERY_MEDIA.length === 0) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        setLightboxIndex((prev) =>
+          prev === null
+            ? null
+            : (prev - 1 + PUBLIC_GALLERY_MEDIA.length) % PUBLIC_GALLERY_MEDIA.length
+        );
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        setLightboxIndex((prev) =>
+          prev === null ? null : (prev + 1) % PUBLIC_GALLERY_MEDIA.length
+        );
+      } else if (event.key === 'Escape') {
+        event.preventDefault();
+        setLightboxIndex(null);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [lightboxIndex]);
   const activePhoto: ParishMediaItem | null =
     lightboxIndex !== null ? PUBLIC_GALLERY_MEDIA[lightboxIndex] ?? null : null;
 
