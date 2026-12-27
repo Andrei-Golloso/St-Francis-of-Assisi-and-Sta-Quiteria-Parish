@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Menu, X, ShieldCheck } from 'lucide-react';
+import { Menu, X, Radio } from 'lucide-react';
 import ParishImage from './ParishImage';
 
 const NAV_ITEMS = [
@@ -60,11 +60,11 @@ export default function Navbar() {
             </NavLink>
           ))}
           <Link
-            to="/staff/login"
-            className="ml-2 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-tullahan/30 bg-tullahan-tint px-3 py-2 text-sm font-semibold text-tullahan transition-colors hover:bg-tullahan hover:text-parchment"
+            to="/livestream"
+            className="ml-2 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-sm font-semibold text-red-700 transition-colors hover:bg-red-700 hover:text-white"
           >
-            <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-            Staff Portal
+            <Radio className="h-4 w-4" aria-hidden="true" />
+            Livestream
           </Link>
         </nav>
 
@@ -109,12 +109,12 @@ export default function Navbar() {
               </NavLink>
             ))}
             <Link
-              to="/staff/login"
+              to="/livestream"
               onClick={() => setMobileOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-tullahan px-4 py-2.5 text-sm font-semibold text-parchment"
+              className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-red-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-red-800"
             >
-              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-              Staff Portal
+              <Radio className="h-4 w-4" aria-hidden="true" />
+            Livestream
             </Link>
           </div>
         </nav>

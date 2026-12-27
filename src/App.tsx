@@ -9,6 +9,7 @@ import Sacraments from './pages/Sacraments';
 import History from './pages/History';
 import Ministries from './pages/Ministries';
 import MassIntention from './pages/MassIntention';
+import Livestream from './pages/Livestream';
 import StaffLogin from './pages/admin/StaffLogin';
 import StaffDashboard from './pages/admin/StaffDashboard';
 import { isSupabaseConfigured, supabase } from './lib/supabase';
@@ -63,6 +64,7 @@ export function App() {
             <Route path="/history" element={<History />} />
             <Route path="/ministries" element={<Ministries />} />
             <Route path="/mass-intention" element={<MassIntention schedules={schedules} />} />
+            <Route path="/livestream" element={<Livestream />} />
             <Route path="/staff/login" element={<StaffLogin />} />
             <Route
               path="/staff/dashboard"

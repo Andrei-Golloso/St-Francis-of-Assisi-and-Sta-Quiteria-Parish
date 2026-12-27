@@ -91,6 +91,16 @@ export default function Footer() {
                 Ministries &amp; 20 Chapels
               </Link>
             </li>
+            <li>
+              <Link to="/livestream" className="hover:text-gold-soft">
+                Facebook Live Stream
+              </Link>
+            </li>
+            <li>
+              <Link to="/staff/login" className="hover:text-gold-soft">
+                Staff Portal
+              </Link>
+            </li>
           </ul>
         </div>
 
