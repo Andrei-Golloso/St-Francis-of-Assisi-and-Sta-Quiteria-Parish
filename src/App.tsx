@@ -1,4 +1,18 @@
-﻿import { isSupabaseConfigured, supabase } from './lib/supabase';
+﻿import { useCallback, useEffect, useState } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import ProtectedStaffRoute from './components/ProtectedStaffRoute';
+import Home from './pages/Home';
+import Schedules from './pages/Schedules';
+import Sacraments from './pages/Sacraments';
+import History from './pages/History';
+import Ministries from './pages/Ministries';
+import MassIntention from './pages/MassIntention';
+import Livestream from './pages/Livestream';
+import StaffLogin from './pages/admin/StaffLogin';
+import StaffDashboard from './pages/admin/StaffDashboard';
+import { isSupabaseConfigured, supabase } from './lib/supabase';
 import type { Announcement, MassSchedule } from './types/parish';
 
 function ScrollToTop() {
@@ -18,10 +32,12 @@ export function App() {
 
   const loadParishData = useCallback(async () => {
     if (!isSupabaseConfigured || !supabase) return;
+
     const [schedRes, annRes] = await Promise.all([
       supabase.from('mass_schedules').select('*'),
       supabase.from('announcements').select('*').eq('is_published', true),
     ]);
+
     if (!schedRes.error && schedRes.data) {
       setSchedules(schedRes.data as MassSchedule[]);
     }
