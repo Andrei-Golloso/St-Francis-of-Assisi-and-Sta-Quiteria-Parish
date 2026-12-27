@@ -1,9 +1,27 @@
+import { useEffect, useState } from 'react';
+import { isSupabaseConfigured, supabase } from '../lib/supabase';
 import { Link } from 'react-router-dom';
 import { MapPin, Phone, Mail, ExternalLink } from 'lucide-react';
 import ParishImage from './ParishImage';
 import { PARISH_INFO } from '../data/parishDirectory';
 
 export default function Footer() {
+  const [portalPath, setPortalPath] = useState('/staff/login');
+
+  useEffect(() => {
+    if (!isSupabaseConfigured || !supabase) return;
+    let active = true;
+    void supabase.auth.getSession().then(({ data }) => {
+      if (active) setPortalPath(data.session ? '/staff/dashboard' : '/staff/login');
+    });
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (active) setPortalPath(session ? '/staff/dashboard' : '/staff/login');
+    });
+    return () => {
+      active = false;
+      listener.subscription.unsubscribe();
+    };
+  }, []);
   return (
     <footer className="no-print border-t border-sandstone bg-umber-deep text-parchment/90">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
@@ -97,7 +115,7 @@ export default function Footer() {
               </Link>
             </li>
             <li>
-              <Link to="/staff/login" className="hover:text-gold-soft">
+              <Link to={portalPath} className="hover:text-gold-soft">
                 Staff Portal
               </Link>
             </li>

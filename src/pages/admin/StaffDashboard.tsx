@@ -24,6 +24,8 @@ type StaffTab = 'intentions' | 'altar-sheet' | 'schedules' | 'announcements';
 export default function StaffDashboard({ profile, onRefreshPublicData }: StaffDashboardProps) {
   const navigate = useNavigate();
   const [tab, setTab] = useState<StaffTab>('intentions');
+  const [confirmSignOutOpen, setConfirmSignOutOpen] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
   const [sheetDate, setSheetDate] = useState<string>(() => getManilaTodayISO());
 
   const [intentions, setIntentions] = useState<MassIntention[]>([]);
@@ -206,8 +208,14 @@ export default function StaffDashboard({ profile, onRefreshPublicData }: StaffDa
   }
 
   async function handleSignOut() {
-    await supabase.auth.signOut();
-    navigate('/staff/login', { replace: true });
+    setSigningOut(true);
+    try {
+      await supabase.auth.signOut();
+      setConfirmSignOutOpen(false);
+      navigate('/staff/login', { replace: true });
+    } finally {
+      setSigningOut(false);
+    }
   }
 
   const sheetIntentions = intentions.filter(
@@ -231,7 +239,7 @@ export default function StaffDashboard({ profile, onRefreshPublicData }: StaffDa
 
         <button
           type="button"
-          onClick={() => void handleSignOut()}
+          onClick={() => setConfirmSignOutOpen(true)}
           className="inline-flex items-center gap-1.5 rounded-xl border border-sandstone bg-linen px-4 py-2 text-sm font-medium text-umber hover:bg-gold-tint"
         >
           <LogOut className="h-4 w-4" /> Sign Out
@@ -516,6 +524,42 @@ export default function StaffDashboard({ profile, onRefreshPublicData }: StaffDa
                 </button>
               </div>
             ))}
+          </div>
+        </div>
+      )}
+
+      {confirmSignOutOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="signout-dialog-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-umber-deep/60 p-4"
+        >
+          <div className="w-full max-w-sm rounded-2xl border border-sandstone bg-linen p-6 shadow-lg">
+            <h2 id="signout-dialog-title" className="font-editorial text-xl font-semibold text-umber">
+              Sign out of Secretariat?
+            </h2>
+            <p className="mt-2 text-sm text-charcoal-muted">
+              You will need to sign in again to manage Mass intentions, schedules, or announcements.
+            </p>
+            <div className="mt-5 flex items-center justify-end gap-2.5">
+              <button
+                type="button"
+                disabled={signingOut}
+                onClick={() => setConfirmSignOutOpen(false)}
+                className="rounded-xl border border-sandstone bg-parchment px-4 py-2 text-sm font-medium text-umber hover:bg-gold-tint disabled:opacity-60"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={signingOut}
+                onClick={() => void handleSignOut()}
+                className="rounded-xl bg-tullahan px-4 py-2 text-sm font-semibold text-parchment hover:bg-tullahan/90 disabled:opacity-60"
+              >
+                {signingOut ? 'Signing out…' : 'Confirm Sign Out'}
+              </button>
+            </div>
           </div>
         </div>
       )}

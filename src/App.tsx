@@ -1,47 +1,32 @@
-import { useCallback, useEffect, useState } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
-import ProtectedStaffRoute from './components/ProtectedStaffRoute';
-import Home from './pages/Home';
-import Schedules from './pages/Schedules';
-import Sacraments from './pages/Sacraments';
-import History from './pages/History';
-import Ministries from './pages/Ministries';
-import MassIntention from './pages/MassIntention';
-import Livestream from './pages/Livestream';
-import StaffLogin from './pages/admin/StaffLogin';
-import StaffDashboard from './pages/admin/StaffDashboard';
-import { isSupabaseConfigured, supabase } from './lib/supabase';
+﻿import { isSupabaseConfigured, supabase } from './lib/supabase';
 import type { Announcement, MassSchedule } from './types/parish';
+
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) return;
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+  }, [pathname, hash]);
+
+  return null;
+}
 
 export function App() {
   const [schedules, setSchedules] = useState<MassSchedule[]>([]);
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
 
   const loadParishData = useCallback(async () => {
-    if (!isSupabaseConfigured) return;
-
-    const [schedulesRes, announcementsRes] = await Promise.all([
-      supabase
-        .from('mass_schedules')
-        .select('*')
-        .eq('is_active', true)
-        .order('day_order', { ascending: true })
-        .order('sort_minutes', { ascending: true }),
-      supabase
-        .from('announcements')
-        .select('*')
-        .eq('is_published', true)
-        .order('is_pinned', { ascending: false })
-        .order('created_at', { ascending: false }),
+    if (!isSupabaseConfigured || !supabase) return;
+    const [schedRes, annRes] = await Promise.all([
+      supabase.from('mass_schedules').select('*'),
+      supabase.from('announcements').select('*').eq('is_published', true),
     ]);
-
-    if (!schedulesRes.error && schedulesRes.data) {
-      setSchedules(schedulesRes.data as MassSchedule[]);
+    if (!schedRes.error && schedRes.data) {
+      setSchedules(schedRes.data as MassSchedule[]);
     }
-    if (!announcementsRes.error && announcementsRes.data) {
-      setAnnouncements(announcementsRes.data as Announcement[]);
+    if (!annRes.error && annRes.data) {
+      setAnnouncements(annRes.data as Announcement[]);
     }
   }, []);
 
@@ -51,6 +36,7 @@ export function App() {
 
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <div className="flex min-h-screen flex-col bg-parchment text-charcoal">
         <Navbar />
         <main className="flex-1">
