@@ -6,8 +6,7 @@ export type MediaCategory =
   | 'history'
   | 'gallery';
 
-export type ParishMediaId =
-  | 'parish-logo'
+export type ParishMediaId = | 'parish-logo'
   | 'parish-logo-sm'
   | 'hero-facade'
   | 'exterior-facade'
@@ -20,12 +19,10 @@ export type ParishMediaId =
   | 'history-consecration-plaque'
   | 'history-past-pastors'
   | 'history-pilgrim-decree'
-  | 'gallery-01-main-retablo'
   | 'gallery-02-sta-quiteria-portal'
   | 'gallery-03-church-nave'
   | 'gallery-04-sta-quiteria-niche'
   | 'gallery-05-st-francis-niche'
-  | 'gallery-06-stained-glass-quiteria'
   | 'gallery-07-credence-liturgical-vessels'
   | 'gallery-08-sacred-heart-shrine'
   | 'gallery-09-dome-belfry'
@@ -35,22 +32,29 @@ export type ParishMediaId =
   | 'gallery-14-02468jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-01'
   | 'gallery-15-02478jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-16'
   | 'gallery-16-02495jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-05'
-  | 'gallery-17-02495jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-11'
-  | 'gallery-18-02495jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-12'
   | 'gallery-19-02495jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-13'
   | 'gallery-20-02510jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-01'
-  | 'gallery-21-02541jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-09'
   | 'gallery-22-02541jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-10'
   | 'gallery-23-02554jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-01'
   | 'gallery-24-02554jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-08'
   | 'gallery-26-02564jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-01'
-  | 'gallery-27-02564jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-07'
   | 'gallery-28-02564jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-14'
   | 'gallery-30-02579jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-08'
   | 'gallery-31-02579jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-13'
   | 'gallery-32-02595jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-07'
   | 'gallery-33-9916caloocan-city-church-roads-landmarks-14'
-  | 'gallery-12-parish-schedule-board';
+  | 'gallery-12-parish-schedule-board'
+  | 'gallery-11-consecration-plaque-1981'
+  | 'gallery-33-9916caloocan-city-church-roads-landmarks-14'
+  | 'gallery-02525jfBarangays_Santa_Quiteria_Baesa_Roads_Church_Caloocan_Cityfvf_05'
+  | 'gallery-02525jfBarangays_Santa_Quiteria_Baesa_Roads_Church_Caloocan_Cityfvf_09'
+  | 'gallery-02541jfBarangays_Santa_Quiteria_Baesa_Roads_Church_Caloocan_Cityfvf_02'
+  | 'gallery-02541jfBarangays_Santa_Quiteria_Baesa_Roads_Church_Caloocan_Cityfvf_03'
+  | 'gallery-02541jfBarangays_Santa_Quiteria_Baesa_Roads_Church_Caloocan_Cityfvf_08'
+  | 'gallery-02554jfBarangays_Santa_Quiteria_Baesa_Roads_Church_Caloocan_Cityfvf_05'
+  | 'gallery-02579jfBarangays_Santa_Quiteria_Baesa_Roads_Church_Caloocan_Cityfvf_09'
+  | 'gallery-21-02541jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-09'
+  | 'gallery-06-stained-glass-quiteria';
 
 export interface ParishMediaItem {
   id: ParishMediaId;
@@ -195,82 +199,69 @@ export const VERIFIED_MEDIA: Record<ParishMediaId, ParishMediaItem> = {
     alt: 'Framed diocesan decree from 2016 signed by Bishop Pablo Virgilio S. David, D.D. designating the parish as a Jubilee of Mercy Pilgrim Church',
     caption: '2016 Extraordinary Jubilee of Mercy Pilgrim Church Declaration signed by Bishop + Pablo Virgilio S. David, D.D.',
   },
+  'gallery-19-02495jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-13': { id: 'gallery-19-02495jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-13', src: '/images/gallery/gallery-19-02495jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-13.jpg', width: 1200, height: 800, category: 'gallery', title: '', alt: 'Statue of St. Francis of Assisi beside the carved red main portal at St. Francis of Assisi and Sta. Quiteria Parish', caption: '' },
+  'gallery-20-02510jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-01': { id: 'gallery-20-02510jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-01', src: '/images/gallery/gallery-20-02510jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-01.jpg', width: 1200, height: 800, category: 'gallery', title: '', alt: 'Carved wooden main entrance doors flanked by statues of St. Francis of Assisi and Sta. Quiteria', caption: '' },
   'gallery-02-sta-quiteria-portal': {
     id: 'gallery-02-sta-quiteria-portal',
     src: '/images/gallery/gallery-02-sta-quiteria-portal.jpg',
     width: 960,
     height: 720,
     category: 'gallery',
-    title: 'Sta. Quiteria at the Main Portal',
+    title: '',
     alt: 'Life-size statue of Sta. Quiteria standing beside the carved red wooden main entrance doors',
-    caption: 'Statue of Sta. Quiteria welcoming parishioners at the carved red main portal',
+    caption: '',
   },
-  'gallery-01-main-retablo': {
-    id: 'gallery-01-main-retablo',
-    src: '/images/gallery/gallery-01-main-retablo.jpg',
-    width: 960,
-    height: 720,
-    category: 'gallery',
-    title: 'Main Sanctuary Retablo',
-    alt: 'Main sanctuary wooden retablo and high altar table',
-    caption: 'Main sanctuary retablo and altar of sacrifice',
-  },
-  'gallery-20-02510jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-01': { id: 'gallery-20-02510jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-01', src: '/images/gallery/gallery-20-02510jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-01.jpg', width: 1200, height: 800, category: 'gallery', title: 'Main Portal with St. Francis & Sta. Quiteria', alt: 'Carved wooden main entrance doors flanked by statues of St. Francis of Assisi and Sta. Quiteria', caption: 'Main church portal framed by floral garlands and the patron statues of St. Francis of Assisi and Sta. Quiteria.' },
-  'gallery-21-02541jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-09': { id: 'gallery-21-02541jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-09', src: '/images/gallery/gallery-21-02541jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-09.jpg', width: 1200, height: 800, category: 'gallery', title: 'Octagonal Stained-Glass Window of Sta. Quiteria', alt: 'Octagonal stained-glass window depicting Sta. Quiteria at St. Francis of Assisi and Sta. Quiteria Parish', caption: 'Octagonal stained-glass rose window depicting Sta. Quiteria.' },
-  'gallery-33-9916caloocan-city-church-roads-landmarks-14': { id: 'gallery-33-9916caloocan-city-church-roads-landmarks-14', src: '/images/gallery/gallery-21-02541jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-09.jpg', width: 1200, height: 800, category: 'gallery', title: 'Octagonal Stained-Glass Window of the Sacred Heart', alt: 'Octagonal stained-glass window depicting the Sacred Heart of Jesus at St. Francis of Assisi and Sta. Quiteria Parish', caption: 'Central octagonal stained-glass window depicting the Sacred Heart of Jesus.' },
-  'gallery-22-02541jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-10': { id: 'gallery-22-02541jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-10', src: '/images/gallery/gallery-22-02541jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-10.jpg', width: 1200, height: 800, category: 'gallery', title: 'Octagonal Stained-Glass Window of St. Francis', alt: 'Octagonal stained-glass window depicting St. Francis of Assisi at St. Francis of Assisi and Sta. Quiteria Parish', caption: 'Octagonal stained-glass rose window depicting St. Francis of Assisi.' },
-  'gallery-24-02554jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-08': { id: 'gallery-24-02554jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-08', src: '/images/gallery/gallery-24-02554jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-08.jpg', width: 1200, height: 800, category: 'gallery', title: 'Sanctuary Ambo with Christ the Teacher', alt: 'Wooden ambo decorated with Christ the Teacher relief and floral arrangement at St. Francis of Assisi and Sta. Quiteria Parish', caption: 'Sanctuary ambo featuring Christ the Teacher between twisted columns.' },
-  'gallery-28-02564jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-14': { id: 'gallery-28-02564jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-14', src: '/images/gallery/gallery-28-02564jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-14.jpg', width: 1200, height: 800, category: 'gallery', title: 'Crucifix of Jesus', alt: 'Crucifix of Jesus in the sanctuary at St. Francis of Assisi and Sta. Quiteria Parish', caption: 'Devotional crucifix image in the sanctuary of St. Francis of Assisi and Sta. Quiteria Parish.' },
+  'gallery-22-02541jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-10': { id: 'gallery-22-02541jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-10', src: '/images/gallery/gallery-22-02541jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-10.jpg', width: 1200, height: 800, category: 'gallery', title: '', alt: 'Octagonal stained-glass window of St. Francis of Assisi at St. Francis of Assisi and Sta. Quiteria Parish', caption: '' },
+  'gallery-21-02541jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-09': { id: 'gallery-21-02541jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-09', src: '/images/gallery/gallery-21-02541jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-09.jpg', width: 1200, height: 800, category: 'gallery', title: '', alt: 'Octagonal stained-glass window of the Sacred Heart of Jesus at St. Francis of Assisi and Sta. Quiteria Parish', caption: '' },
+  'gallery-06-stained-glass-quiteria': { id: 'gallery-06-stained-glass-quiteria', src: '/images/gallery/gallery-06-stained-glass-quiteria.jpg', width: 1200, height: 800, category: 'gallery', title: '', alt: 'Octagonal stained-glass window of Sta. Quiteria at St. Francis of Assisi and Sta. Quiteria Parish', caption: '' },
+  'gallery-24-02554jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-08': { id: 'gallery-24-02554jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-08', src: '/images/gallery/gallery-24-02554jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-08.jpg', width: 1200, height: 800, category: 'gallery', title: '', alt: 'Wooden ambo decorated with Christ the Teacher relief and floral arrangement at St. Francis of Assisi and Sta. Quiteria Parish', caption: '' },
+  'gallery-28-02564jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-14': { id: 'gallery-28-02564jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-14', src: '/images/gallery/gallery-28-02564jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-14.jpg', width: 1200, height: 800, category: 'gallery', title: '', alt: 'Crucifix of Jesus in the sanctuary at St. Francis of Assisi and Sta. Quiteria Parish', caption: '' },
   'gallery-08-sacred-heart-shrine': {
     id: 'gallery-08-sacred-heart-shrine',
     src: '/images/gallery/gallery-08-sacred-heart-shrine.jpg',
     width: 960,
     height: 720,
     category: 'gallery',
-    title: 'Shrine of the Sacred Heart of Jesus',
-    alt: 'Statue of the Sacred Heart of Jesus in front of the side shrine of Our Lady of Perpetual Help',
-    caption: 'Shrine of the Sacred Heart of Jesus and Our Lady of Perpetual Help',
+    title: '',
+    alt: 'Shrine of the Sacred Heart of Jesus and Our Lady of Perpetual Help at St. Francis of Assisi and Sta. Quiteria Parish',
+    caption: '',
   },
-  'gallery-23-02554jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-01': { id: 'gallery-23-02554jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-01', src: '/images/gallery/gallery-23-02554jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-01.jpg', width: 1200, height: 800, category: 'gallery', title: 'Sta. Quiteria Reliquary Case & Framed Image', alt: 'Glass-enclosed image of Sta. Quiteria beside a framed devotional portrait at St. Francis of Assisi and Sta. Quiteria Parish', caption: 'Wall-mounted reliquary case of Sta. Quiteria paired with a framed devotional image.' },
-  'gallery-27-02564jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-07': { id: 'gallery-27-02564jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-07', src: '/images/gallery/gallery-27-02564jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-07.jpg', width: 1200, height: 800, category: 'gallery', title: 'Sta. Quiteria Retablo Niche', alt: 'Vested statue of Sta. Quiteria in a gilded arched niche between Solomonic columns at St. Francis of Assisi and Sta. Quiteria Parish', caption: 'Venerated image of Sta. Quiteria in a gilded retablo niche with floral and candle arrangements.' },
-  'gallery-26-02564jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-01': { id: 'gallery-26-02564jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-01', src: '/images/gallery/gallery-26-02564jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-01.jpg', width: 1200, height: 800, category: 'gallery', title: 'Marian Side Altar & Icon', alt: 'Wooden niche of the Virgin and Child beside a framed icon of Our Lady of Perpetual Help at St. Francis of Assisi and Sta. Quiteria Parish', caption: 'Side altar niche depicting the Virgin and Child beside a framed Marian icon.' },
-  'gallery-13-02434jfbarangays-santa-quiteria-baesa-roads-church-school-caloocan-cityfvf-06': { id: 'gallery-13-02434jfbarangays-santa-quiteria-baesa-roads-church-school-caloocan-cityfvf-06', src: '/images/gallery/gallery-13-02434jfbarangays-santa-quiteria-baesa-roads-church-school-caloocan-cityfvf-06.jpg', width: 1200, height: 800, category: 'gallery', title: 'Marian Grotto Niche', alt: 'Statue of the Blessed Virgin Mary in a green shell-shaped outdoor niche at St. Francis of Assisi and Sta. Quiteria Parish', caption: 'Outdoor devotional niche of the Blessed Virgin Mary on the parish grounds.' },
-  'gallery-30-02579jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-08': { id: 'gallery-30-02579jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-08', src: '/images/gallery/gallery-30-02579jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-08.jpg', width: 1200, height: 800, category: 'gallery', title: 'Sacred Heart Courtyard Shrine', alt: 'Statue of the Sacred Heart of Jesus under a covered courtyard canopy with wrought-iron railing at St. Francis of Assisi and Sta. Quiteria Parish', caption: 'Courtyard shrine of the Sacred Heart of Jesus enclosed by a low wrought-iron fence.' },
-  'gallery-31-02579jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-13': { id: 'gallery-31-02579jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-13', src: '/images/gallery/gallery-31-02579jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-13.jpg', width: 1200, height: 800, category: 'gallery', title: 'Courtyard Statue of Mary and Child', alt: 'Outdoor garden statue of the Virgin Mary holding the Child Jesus at St. Francis of Assisi and Sta. Quiteria Parish', caption: 'Garden statue of Mary and the Child Jesus surrounded by parish foliage.' },
-  'gallery-11-consecration-plaque-1981': {
-    id: 'gallery-11-consecration-plaque-1981',
-    src: '/images/sections/history-consecration-plaque.jpg',
-    width: 960,
-    height: 720,
-    category: 'gallery',
-    title: '1981 Parish Consecration Inscription',
-    alt: 'Detail view of the May 10, 1981 bronze consecration plaque inscription',
-    caption: 'Close detail of the May 10, 1981 consecration plaque inscription',
-  },
-  'gallery-17-02495jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-11': { id: 'gallery-17-02495jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-11', src: '/images/gallery/gallery-17-02495jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-11.jpg', width: 1200, height: 800, category: 'gallery', title: '1981 Consecration Plaque — Clergy & Council Roster', alt: 'Upper and middle detail of the May 10, 1981 bronze consecration plaque listing clergy and parish council officers at St. Francis of Assisi and Sta. Quiteria Parish', caption: 'Detail of the May 10, 1981 consecration plaque recording the officiating prelates and parish council officers.' },
-  'gallery-18-02495jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-12': { id: 'gallery-18-02495jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-12', src: '/images/gallery/gallery-18-02495jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-12.jpg', width: 1200, height: 800, category: 'gallery', title: '1981 Consecration Plaque — Board of Directors', alt: 'Lower detail of the May 10, 1981 bronze consecration plaque listing the Board of Directors and builders at St. Francis of Assisi and Sta. Quiteria Parish', caption: 'Lower section of the May 10, 1981 consecration plaque honoring the Board of Directors and parish builders.' },
-  'gallery-32-02595jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-07': { id: 'gallery-32-02595jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-07', src: '/images/gallery/gallery-32-02595jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-07.jpg', width: 1200, height: 800, category: 'gallery', title: 'Samahang Nagmamahal sa Mahal na Sta. Quiteria Plaque (1980)', alt: 'Bronze commemorative plaque of Samahang Nagmamahal sa Mahal na Sta. Quiteria dated 1980 at St. Francis of Assisi and Sta. Quiteria Parish', caption: '1980 commemorative plaque recognizing the parish officers and Board of Directors for the construction of the rectory.' },
-  'gallery-16-02495jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-05': { id: 'gallery-16-02495jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-05', src: '/images/gallery/gallery-16-02495jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-05.jpg', width: 1200, height: 800, category: 'gallery', title: 'Exterior Reliquary Cases & Votive Candle Stands', alt: 'Glass-enclosed devotional images of Sta. Quiteria and St. Francis of Assisi behind votive candle racks at St. Francis of Assisi and Sta. Quiteria Parish', caption: 'Glass reliquary cases of Sta. Quiteria and St. Francis of Assisi set behind the parish votive candle stands.' },
-  'gallery-15-02478jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-16': { id: 'gallery-15-02478jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-16', src: '/images/gallery/gallery-15-02478jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-16.jpg', width: 1200, height: 800, category: 'gallery', title: 'Ang Sampung Utos ng Diyos Tablets', alt: 'Twin stone tablets inscribed in Tagalog with Ang Sampung Utos ng Diyos on the grounds of St. Francis of Assisi and Sta. Quiteria Parish', caption: 'Outdoor stone tablets inscribed with the Ten Commandments (Ang Sampung Utos ng Diyos) in Tagalog.' },
-  'gallery-03-church-nave': {
-    id: 'gallery-03-church-nave',
-    src: '/images/gallery/gallery-03-church-nave.jpg',
-    width: 960,
-    height: 720,
-    category: 'gallery',
-    title: 'Church Nave and Side Aisles',
-    alt: 'Interior view of the church nave pews and arched side aisles',
-    caption: 'Central nave pews and side aisle colonnade',
-  },
+  'gallery-26-02564jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-01': { id: 'gallery-26-02564jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-01', src: '/images/gallery/gallery-26-02564jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-01.jpg', width: 1200, height: 800, category: 'gallery', title: '', alt: 'Wooden niche of the Virgin and Child beside a framed icon of Our Lady of Perpetual Help at St. Francis of Assisi and Sta. Quiteria Parish', caption: '' },
   'gallery-04-sta-quiteria-niche': {
     id: 'gallery-04-sta-quiteria-niche',
     src: '/images/gallery/gallery-04-sta-quiteria-niche.jpg',
     width: 960,
     height: 720,
     category: 'gallery',
-    title: 'Sta. Quiteria Sanctuary Niche',
+    title: '',
     alt: 'Close view of Sta. Quiteria inside her ornate sanctuary retablo niche',
-    caption: 'Sanctuary retablo niche of Co-Patroness Sta. Quiteria',
+    caption: '',
+  },
+  'gallery-23-02554jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-01': { id: 'gallery-23-02554jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-01', src: '/images/gallery/gallery-23-02554jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-01.jpg', width: 1200, height: 800, category: 'gallery', title: '', alt: 'Glass-enclosed image of Sta. Quiteria beside a framed devotional portrait at St. Francis of Assisi and Sta. Quiteria Parish', caption: '' },
+  'gallery-31-02579jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-13': { id: 'gallery-31-02579jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-13', src: '/images/gallery/gallery-31-02579jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-13.jpg', width: 1200, height: 800, category: 'gallery', title: '', alt: 'Outdoor garden statue of the Virgin Mary holding the Child Jesus at St. Francis of Assisi and Sta. Quiteria Parish', caption: '' },
+  'gallery-30-02579jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-08': { id: 'gallery-30-02579jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-08', src: '/images/gallery/gallery-30-02579jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-08.jpg', width: 1200, height: 800, category: 'gallery', title: '', alt: 'Statue of the Sacred Heart of Jesus under a covered courtyard canopy with wrought-iron railing at St. Francis of Assisi and Sta. Quiteria Parish', caption: '' },
+  'gallery-13-02434jfbarangays-santa-quiteria-baesa-roads-church-school-caloocan-cityfvf-06': { id: 'gallery-13-02434jfbarangays-santa-quiteria-baesa-roads-church-school-caloocan-cityfvf-06', src: '/images/gallery/gallery-13-02434jfbarangays-santa-quiteria-baesa-roads-church-school-caloocan-cityfvf-06.jpg', width: 1200, height: 800, category: 'gallery', title: '', alt: 'Statue of the Blessed Virgin Mary in a green shell-shaped outdoor niche at St. Francis of Assisi and Sta. Quiteria Parish', caption: '' },
+  'gallery-11-consecration-plaque-1981': {
+    id: 'gallery-11-consecration-plaque-1981',
+    src: '/images/sections/history-consecration-plaque.jpg',
+    width: 960,
+    height: 720,
+    category: 'gallery',
+    title: '',
+    alt: 'Detail view of the May 10, 1981 bronze consecration plaque inscription',
+    caption: '',
+  },
+  'gallery-32-02595jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-07': { id: 'gallery-32-02595jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-07', src: '/images/gallery/gallery-32-02595jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-07.jpg', width: 1200, height: 800, category: 'gallery', title: '', alt: 'Bronze commemorative plaque of Samahang Nagmamahal sa Mahal na Sta. Quiteria dated 1980 at St. Francis of Assisi and Sta. Quiteria Parish', caption: '' },
+  'gallery-15-02478jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-16': { id: 'gallery-15-02478jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-16', src: '/images/gallery/gallery-15-02478jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-16.jpg', width: 1200, height: 800, category: 'gallery', title: '', alt: 'Twin stone tablets inscribed in Tagalog with Ang Sampung Utos ng Diyos on the grounds of St. Francis of Assisi and Sta. Quiteria Parish', caption: '' },
+  'gallery-07-credence-liturgical-vessels': {
+    id: 'gallery-07-credence-liturgical-vessels',
+    src: '/images/gallery/gallery-07-credence-liturgical-vessels.jpg',
+    width: 960,
+    height: 720,
+    category: 'gallery',
+    title: '',
+    alt: 'Credence table in the sanctuary prepared with veiled chalice, water and wine cruets, and purificator',
+    caption: '',
   },
   'gallery-05-st-francis-niche': {
     id: 'gallery-05-st-francis-niche',
@@ -278,40 +269,20 @@ export const VERIFIED_MEDIA: Record<ParishMediaId, ParishMediaItem> = {
     width: 960,
     height: 720,
     category: 'gallery',
-    title: 'St. Francis of Assisi Sanctuary Niche',
+    title: '',
     alt: 'Close view of St. Francis of Assisi inside his ornate sanctuary retablo niche',
-    caption: 'Sanctuary retablo niche of Co-Patron St. Francis of Assisi',
+    caption: '',
   },
-  'gallery-06-stained-glass-quiteria': {
-    id: 'gallery-06-stained-glass-quiteria',
-    src: '/images/gallery/gallery-06-stained-glass-quiteria.jpg',
+  'gallery-16-02495jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-05': { id: 'gallery-16-02495jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-05', src: '/images/gallery/gallery-16-02495jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-05.jpg', width: 1200, height: 800, category: 'gallery', title: '', alt: 'Glass-enclosed devotional images of Sta. Quiteria and St. Francis of Assisi behind votive candle racks at St. Francis of Assisi and Sta. Quiteria Parish', caption: '' },
+  'gallery-03-church-nave': {
+    id: 'gallery-03-church-nave',
+    src: '/images/gallery/gallery-03-church-nave.jpg',
     width: 960,
     height: 720,
     category: 'gallery',
-    title: 'Octagonal Stained-Glass Window of Sta. Quiteria',
-    alt: 'Octagonal stained-glass window depicting Sta. Quiteria above the church facade',
-    caption: 'Octagonal stained-glass rose window depicting Sta. Quiteria',
-  },
-  'gallery-07-credence-liturgical-vessels': {
-    id: 'gallery-07-credence-liturgical-vessels',
-    src: '/images/gallery/gallery-07-credence-liturgical-vessels.jpg',
-    width: 960,
-    height: 720,
-    category: 'gallery',
-    title: 'Sanctuary Credence Table and Liturgical Vessels',
-    alt: 'Credence table in the sanctuary prepared with veiled chalice, water and wine cruets, and purificator',
-    caption: 'Credence table prepared with veiled chalice and liturgical vessels for Holy Mass',
-  },
-  'gallery-09-dome-belfry': {
-    id: 'gallery-09-dome-belfry',
-    src: '/images/gallery/gallery-09-dome-belfry.jpg',
-    width: 960,
-    height: 720,
-    category: 'gallery',
-    title: 'Octagonal Cupola Dome and Nave Wall',
-    alt: 'Exterior architectural view of the octagonal green-domed cupola rising above the side nave wall',
-    caption: 'Octagonal green-domed cupola above the parish sanctuary',
-    historyArchiveOnly: true,
+    title: '',
+    alt: 'Interior view of the church nave pews and arched side aisles',
+    caption: '',
   },
   'gallery-10-nave-main-doors': {
     id: 'gallery-10-nave-main-doors',
@@ -319,24 +290,31 @@ export const VERIFIED_MEDIA: Record<ParishMediaId, ParishMediaItem> = {
     width: 960,
     height: 720,
     category: 'gallery',
-    title: 'Central Nave Looking Toward Main Entrance',
+    title: '',
     alt: 'View from the sanctuary looking down the central nave toward the carved red main entrance doors',
-    caption: 'View down the central nave toward the main entrance doors',
+    caption: '',
   },
+  'gallery-02554jfBarangays_Santa_Quiteria_Baesa_Roads_Church_Caloocan_Cityfvf_05': { id: 'gallery-02554jfBarangays_Santa_Quiteria_Baesa_Roads_Church_Caloocan_Cityfvf_05', src: '/images/gallery/02554jfBarangays_Santa_Quiteria_Baesa_Roads_Church_Caloocan_Cityfvf_05.jpg', width: 1200, height: 800, category: 'gallery', title: '', alt: 'Wooden pews along the side aisle and wrought-iron grille at St. Francis of Assisi and Sta. Quiteria Parish', caption: '' },
+  'gallery-02541jfBarangays_Santa_Quiteria_Baesa_Roads_Church_Caloocan_Cityfvf_08': { id: 'gallery-02541jfBarangays_Santa_Quiteria_Baesa_Roads_Church_Caloocan_Cityfvf_08', src: '/images/gallery/02541jfBarangays_Santa_Quiteria_Baesa_Roads_Church_Caloocan_Cityfvf_08.jpg', width: 1200, height: 800, category: 'gallery', title: '', alt: 'Santa Quiteria Baesa Roads Church Caloocan Cityfvf 08 at St. Francis of Assisi and Sta. Quiteria Parish', caption: '' },
+  'gallery-02541jfBarangays_Santa_Quiteria_Baesa_Roads_Church_Caloocan_Cityfvf_03': { id: 'gallery-02541jfBarangays_Santa_Quiteria_Baesa_Roads_Church_Caloocan_Cityfvf_03', src: '/images/gallery/02541jfBarangays_Santa_Quiteria_Baesa_Roads_Church_Caloocan_Cityfvf_03.jpg', width: 1200, height: 800, category: 'gallery', title: '', alt: 'Santa Quiteria Baesa Roads Church Caloocan Cityfvf 03 at St. Francis of Assisi and Sta. Quiteria Parish', caption: '' },
+  'gallery-33-9916caloocan-city-church-roads-landmarks-14': { id: 'gallery-33-9916caloocan-city-church-roads-landmarks-14', src: '/images/gallery/gallery-33-9916caloocan-city-church-roads-landmarks-14.jpg', width: 960, height: 720, category: 'gallery', title: '', alt: 'Interior view of the central nave looking toward the main entrance at St. Francis of Assisi and Sta. Quiteria Parish', caption: '' },
   'gallery-12-parish-schedule-board': {
     id: 'gallery-12-parish-schedule-board',
     src: '/images/gallery/gallery-12-parish-schedule-board.jpg',
     width: 960,
     height: 720,
     category: 'history',
-    title: 'Historical Parish Schedule Signboard (Fr. Lauro C. Mozo, MSC Tenure)',
+    title: '',
     alt: 'Archival photograph of the physical parish signboard from Fr. Lauro C. Mozo, MSC tenure showing historical Mass times',
-    caption:
-      'Historical Archive Artifact (Fr. Lauro C. Mozo, MSC tenure): Legacy physical signboard preserved for parish history. Refer to the Schedules page for verified 2025/2026 Mass times.',
+    caption: '',
     historyArchiveOnly: true,
   },
-  'gallery-14-02468jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-01': { id: 'gallery-14-02468jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-01', src: '/images/gallery/gallery-14-02468jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-01.jpg', width: 1200, height: 800, category: 'gallery', title: 'Parish Church Exterior Facade', alt: 'Brick exterior facade and entrance canopy of St. Francis of Assisi and Sta. Quiteria Parish in Caloocan City', caption: 'Exterior facade and side entrance of St. Francis of Assisi and Sta. Quiteria Parish.' },
-  'gallery-19-02495jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-13': { id: 'gallery-19-02495jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-13', src: '/images/gallery/gallery-19-02495jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-13.jpg', width: 1200, height: 800, category: 'gallery', title: 'Sta. Quiteria at the Main Portal', alt: 'Statue of Sta. Quiteria by the carved red main portal at St. Francis of Assisi and Sta. Quiteria Parish', caption: 'Patronal image beside the carved wooden portal at St. Francis of Assisi and Sta. Quiteria Parish.' },
+  'gallery-14-02468jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-01': { id: 'gallery-14-02468jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-01', src: '/images/gallery/gallery-14-02468jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-01.jpg', width: 1200, height: 800, category: 'gallery', title: '', alt: 'Brick exterior facade and entrance canopy of St. Francis of Assisi and Sta. Quiteria Parish in Caloocan City', caption: '' },
+  'gallery-02579jfBarangays_Santa_Quiteria_Baesa_Roads_Church_Caloocan_Cityfvf_09': { id: 'gallery-02579jfBarangays_Santa_Quiteria_Baesa_Roads_Church_Caloocan_Cityfvf_09', src: '/images/gallery/02579jfBarangays_Santa_Quiteria_Baesa_Roads_Church_Caloocan_Cityfvf_09.jpg', width: 1200, height: 800, category: 'gallery', title: '', alt: 'Santa Quiteria Baesa Roads Church Caloocan Cityfvf 09 at St. Francis of Assisi and Sta. Quiteria Parish', caption: '' },
+  'gallery-02525jfBarangays_Santa_Quiteria_Baesa_Roads_Church_Caloocan_Cityfvf_05': { id: 'gallery-02525jfBarangays_Santa_Quiteria_Baesa_Roads_Church_Caloocan_Cityfvf_05', src: '/images/gallery/02525jfBarangays_Santa_Quiteria_Baesa_Roads_Church_Caloocan_Cityfvf_05.jpg', width: 1200, height: 800, category: 'gallery', title: '', alt: 'Covered parish pavilion and grounds at St. Francis of Assisi and Sta. Quiteria Parish in Baesa, Caloocan City', caption: '' },
+  'gallery-02525jfBarangays_Santa_Quiteria_Baesa_Roads_Church_Caloocan_Cityfvf_09': { id: 'gallery-02525jfBarangays_Santa_Quiteria_Baesa_Roads_Church_Caloocan_Cityfvf_09', src: '/images/gallery/02525jfBarangays_Santa_Quiteria_Baesa_Roads_Church_Caloocan_Cityfvf_09.jpg', width: 1200, height: 800, category: 'gallery', title: '', alt: 'Open parish court and compound grounds at St. Francis of Assisi and Sta. Quiteria Parish in Baesa, Caloocan City', caption: '' },
+  'gallery-02541jfBarangays_Santa_Quiteria_Baesa_Roads_Church_Caloocan_Cityfvf_02': { id: 'gallery-02541jfBarangays_Santa_Quiteria_Baesa_Roads_Church_Caloocan_Cityfvf_02', src: '/images/gallery/02541jfBarangays_Santa_Quiteria_Baesa_Roads_Church_Caloocan_Cityfvf_02.jpg', width: 1200, height: 800, category: 'gallery', title: '', alt: 'Santa Quiteria Baesa Roads Church Caloocan Cityfvf 02 at St. Francis of Assisi and Sta. Quiteria Parish', caption: '' },
+  'gallery-09-dome-belfry': { id: 'gallery-09-dome-belfry', src: '/images/gallery/gallery-09-dome-belfry.jpg', width: 960, height: 720, category: 'gallery', title: '', alt: 'Exterior view of the dome and belfry at St. Francis of Assisi and Sta. Quiteria Parish', caption: '' },
 };
 
 export const PUBLIC_GALLERY_MEDIA: ParishMediaItem[] = Object.values(VERIFIED_MEDIA).filter(

@@ -20,7 +20,7 @@ const TIMELINE_MILESTONES: MilestoneItem[] = [
     detail:
       'Catholic missionary orders arrived in the Philippines beginning with OSA (1565), followed by OFM (1577), SJ (1581), OP (1587), OAR (1606), and OSB a decade later. Diocesan records note it remains unclear which order first introduced devotion to Sta. Quiteria in the Tullahan district, while local tradition recalls her image found floating in the Tullahan River.',
     sourceNote: 'Source: Diocese of Kalookan Parish Profile',
-    mediaId: 'gallery-06-stained-glass-quiteria',
+    mediaId: 'gallery-21-02541jfbarangays-santa-quiteria-baesa-roads-church-caloocan-cityfvf-09',
   },
   {
     era: 'Pre-1979 Chapel Era',
