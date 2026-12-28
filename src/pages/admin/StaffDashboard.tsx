@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { LogOut, CheckCircle2, Trash2, Plus } from 'lucide-react';
 import AltarSheetPrint from '../../components/AltarSheetPrint';
@@ -539,12 +540,12 @@ const [sheetDate, setSheetDate] = useState<string>(() => getManilaTodayISO());
         </div>
       )}
 
-      {confirmSignOutOpen && (
+      {confirmSignOutOpen && createPortal(
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="signout-dialog-title"
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4 backdrop-blur-[2px]"
+          className="!mt-0 fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4 backdrop-blur-[2px]"
           onClick={() => { if (!signingOut) setConfirmSignOutOpen(false); }}
         >
           <div
@@ -575,7 +576,8 @@ const [sheetDate, setSheetDate] = useState<string>(() => getManilaTodayISO());
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );
