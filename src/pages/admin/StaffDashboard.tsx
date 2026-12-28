@@ -26,7 +26,18 @@ export default function StaffDashboard({ profile, onRefreshPublicData }: StaffDa
   const [tab, setTab] = useState<StaffTab>('intentions');
   const [confirmSignOutOpen, setConfirmSignOutOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
-  const [sheetDate, setSheetDate] = useState<string>(() => getManilaTodayISO());
+  
+  useEffect(() => {
+    if (!confirmSignOutOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !signingOut) {
+        setConfirmSignOutOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [confirmSignOutOpen, signingOut]);
+const [sheetDate, setSheetDate] = useState<string>(() => getManilaTodayISO());
 
   const [intentions, setIntentions] = useState<MassIntention[]>([]);
   const [schedules, setSchedules] = useState<MassSchedule[]>([]);
@@ -533,10 +544,13 @@ export default function StaffDashboard({ profile, onRefreshPublicData }: StaffDa
           role="dialog"
           aria-modal="true"
           aria-labelledby="signout-dialog-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-umber-deep/60 p-4"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4 backdrop-blur-[2px]"
+          onClick={() => { if (!signingOut) setConfirmSignOutOpen(false); }}
         >
-          <div className="w-full max-w-sm rounded-2xl border border-sandstone bg-linen p-6 shadow-lg">
-            <h2 id="signout-dialog-title" className="font-editorial text-xl font-semibold text-umber">
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-sm rounded-2xl border border-sandstone bg-linen p-6 shadow-2xl"
+          ><h2 id="signout-dialog-title" className="font-editorial text-xl font-semibold text-umber">
               Sign out of Secretariat?
             </h2>
             <p className="mt-2 text-sm text-charcoal-muted">
