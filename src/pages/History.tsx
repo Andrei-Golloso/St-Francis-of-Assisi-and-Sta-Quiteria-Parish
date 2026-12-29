@@ -71,7 +71,7 @@ export default function History() {
           <a
             href="https://dioceseofkalookan.ph/dok-st-francis-of-assisi-and-sta-quiteria-parish/"
             target="_blank"
-            rel="noreferrer"
+            rel="noreferrer noopener"
             className="underline hover:text-umber"
           >
             Diocese of Kalookan Parish Directory
@@ -80,7 +80,7 @@ export default function History() {
           <a
             href="https://dioceseofkalookan.ph/dok-clergy/"
             target="_blank"
-            rel="noreferrer"
+            rel="noreferrer noopener"
             className="underline hover:text-umber"
           >
             DOK Clergy List

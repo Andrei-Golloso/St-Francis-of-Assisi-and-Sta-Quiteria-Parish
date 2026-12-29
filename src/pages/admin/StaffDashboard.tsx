@@ -28,16 +28,19 @@ export default function StaffDashboard({ profile, onRefreshPublicData }: StaffDa
   const [confirmSignOutOpen, setConfirmSignOutOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   
-  useEffect(() => {
-    if (!confirmSignOutOpen) return;
+    const [pendingAction, setPendingAction] = useState<null | { type: 'delete' | 'publish'; label: string; run: () => Promise<void> }>(null);
+  const [actionBusy, setActionBusy] = useState(false);
+useEffect(() => {
+    if (!confirmSignOutOpen && !pendingAction) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && !signingOut) {
         setConfirmSignOutOpen(false);
+        if (!actionBusy) setPendingAction(null);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [confirmSignOutOpen, signingOut]);
+  }, [confirmSignOutOpen, signingOut, pendingAction, actionBusy]);
 const [sheetDate, setSheetDate] = useState<string>(() => getManilaTodayISO());
 
   const [intentions, setIntentions] = useState<MassIntention[]>([]);
@@ -234,7 +237,65 @@ const [sheetDate, setSheetDate] = useState<string>(() => getManilaTodayISO());
     (item) => item.preferred_date === sheetDate && item.status !== 'Pending'
   );
 
+
+  const actionModalNode = pendingAction
+    ? createPortal(
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="action-dialog-title"
+          onClick={() => { if (!actionBusy) setPendingAction(null); }}
+          className="!mt-0 fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4 backdrop-blur-[2px]"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-sm rounded-2xl border border-sandstone bg-linen p-6 shadow-2xl"
+          >
+            <h2 id="action-dialog-title" className="font-editorial text-xl font-semibold text-umber">
+              {pendingAction.type === 'delete' ? 'Confirm Deletion' : pendingAction.label.startsWith('Confirm Mass intention') ? 'Confirm Intention Status' : 'Confirm Publish'}
+            </h2>
+            <p className="mt-2 text-sm text-charcoal-muted">
+              {pendingAction.label}
+            </p>
+            <div className="mt-5 flex items-center justify-end gap-2.5">
+              <button
+                type="button"
+                disabled={actionBusy}
+                onClick={() => setPendingAction(null)}
+                className="rounded-xl border border-sandstone bg-parchment px-4 py-2 text-sm font-medium text-umber hover:bg-gold-tint disabled:opacity-60"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={actionBusy}
+                onClick={async () => {
+                  setActionBusy(true);
+                  try {
+                    await pendingAction.run();
+                    setPendingAction(null);
+                  } finally {
+                    setActionBusy(false);
+                  }
+                }}
+                className={
+                  pendingAction.type === 'delete'
+                    ? 'rounded-xl bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800 disabled:opacity-60'
+                    : 'rounded-xl bg-tullahan px-4 py-2 text-sm font-semibold text-parchment hover:bg-tullahan/90 disabled:opacity-60'
+                }
+              >
+                {actionBusy
+                  ? pendingAction.type === 'delete' ? 'Deleting…' : 'Updating…' : pendingAction.type === 'delete' ? 'Confirm Delete' : pendingAction.label.startsWith('Confirm Mass intention') ? 'Confirm Status' : 'Confirm Publish'}
+              </button>
+            </div>
+          </div>
+        </div>,
+        document.body
+      )
+    : null;
+
   return (
+    <>
     <div className="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
       <div className="no-print flex flex-wrap items-center justify-between gap-4 border-b border-sandstone pb-5">
         <div>
@@ -324,7 +385,11 @@ const [sheetDate, setSheetDate] = useState<string>(() => getManilaTodayISO());
                       {item.status === 'Pending' && (
                         <button
                           type="button"
-                          onClick={() => void handleIntentionStatus(item.id, 'Confirmed')}
+                          onClick={() => setPendingAction({
+                        type: 'publish',
+                        label: `Confirm Mass intention ${item.reference_code} (${item.requestor_name})?`,
+                        run: () => handleIntentionStatus(item.id, 'Confirmed'),
+                      })}
                           className="inline-flex items-center gap-1 rounded-lg bg-tullahan px-2.5 py-1 text-xs font-semibold text-parchment"
                         >
                           <CheckCircle2 className="h-3.5 w-3.5" /> Confirm
@@ -333,7 +398,11 @@ const [sheetDate, setSheetDate] = useState<string>(() => getManilaTodayISO());
                       {item.status === 'Confirmed' && (
                         <button
                           type="button"
-                          onClick={() => void handleIntentionStatus(item.id, 'Printed')}
+                          onClick={() => setPendingAction({
+                        type: 'publish',
+                        label: `Confirm Mass intention ${item.reference_code} (${item.requestor_name})?`,
+                        run: () => handleIntentionStatus(item.id, 'Printed'),
+                      })}
                           className="rounded-lg bg-umber px-2.5 py-1 text-xs font-semibold text-parchment"
                         >
                           Mark Printed
@@ -341,7 +410,11 @@ const [sheetDate, setSheetDate] = useState<string>(() => getManilaTodayISO());
                       )}
                       <button
                         type="button"
-                        onClick={() => void handleDeleteIntention(item.id)}
+                        onClick={() => setPendingAction({
+                        type: 'delete',
+                        label: `Delete Mass intention ${item.reference_code} (${item.requestor_name})? This cannot be undone.`,
+                        run: () => handleDeleteIntention(item.id),
+                      })}
                         aria-label={`Delete ${item.reference_code}`}
                         className="rounded-lg border border-red-300 bg-red-50 p-1.5 text-red-800 hover:bg-red-100"
                       >
@@ -459,7 +532,16 @@ const [sheetDate, setSheetDate] = useState<string>(() => getManilaTodayISO());
       {tab === 'announcements' && (
         <div className="no-print grid gap-6 lg:grid-cols-12">
           <form
-            onSubmit={handleCreateAnnouncement}
+            onSubmit={(e) => {
+        e.preventDefault();
+        setPendingAction({
+          type: 'publish',
+          label: 'Publish this advisory to the public parish site?',
+          run: async () => {
+            await handleCreateAnnouncement(e);
+          },
+        });
+      }}
             className="space-y-3 rounded-2xl border border-sandstone bg-linen p-5 lg:col-span-5"
           >
             <h2 className="font-editorial text-2xl font-semibold text-umber">Publish Advisory</h2>
@@ -580,5 +662,7 @@ const [sheetDate, setSheetDate] = useState<string>(() => getManilaTodayISO());
         document.body
       )}
     </div>
+      {actionModalNode}
+    </>
   );
 }

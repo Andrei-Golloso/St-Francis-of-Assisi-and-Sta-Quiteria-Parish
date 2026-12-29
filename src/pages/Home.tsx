@@ -337,7 +337,7 @@ export default function Home({ schedules, announcements }: HomeProps) {
           role="dialog"
           aria-modal="true"
           aria-label={activePhoto.title}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/90 p-4 backdrop-blur-sm"
+          className="!mt-0 fixed inset-0 z-50 flex items-center justify-center bg-charcoal/90 p-4 backdrop-blur-sm"
         >
           <div className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-gold/40 bg-parchment shadow-2xl">
             <div className="flex items-center justify-between border-b border-sandstone px-5 py-3">

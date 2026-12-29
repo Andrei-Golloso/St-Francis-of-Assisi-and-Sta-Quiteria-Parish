@@ -47,7 +47,13 @@ export const massIntentionFormSchema = z.object({
     .string()
     .trim()
     .min(7, 'Enter a valid mobile number or email address for receipt verification.')
-    .max(120, 'Contact information must be 120 characters or fewer.'),
+    .max(120, 'Contact information must be 120 characters or fewer.')
+    .refine((val) => {
+      const normalized = val.trim().replace(/[\s()-]/g, '');
+      return /^(?:09\d{9}|\+639\d{9})$/.test(normalized) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim());
+    }, {
+      message: 'Enter a valid 11-digit PH mobile number (09XXXXXXXXX / +639XXXXXXXXX) or email address.',
+    }),
   stipend_note: z
     .string()
     .trim()
@@ -74,5 +80,32 @@ export const receiptLookupSchema = z.object({
   requestor_contact: z
     .string()
     .trim()
-    .min(7, 'Enter the exact mobile number or email used when submitting.'),
+    .min(7, 'Enter the exact mobile number or email used when submitting.')
+    .refine((val) => {
+      const normalized = val.trim().replace(/[\s()-]/g, '');
+      return /^(?:09\d{9}|\+639\d{9})$/.test(normalized) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim());
+    }, {
+      message: 'Enter a valid 11-digit PH mobile number (09XXXXXXXXX / +639XXXXXXXXX) or email address.',
+    }),
 });
+export const PH_MOBILE_REGEX = /^(?:09\d{9}|\+639\d{9})$/;
+export const INTENTION_REF_REGEX = /^SFASQ-\d{8}-[A-Z0-9]{4,8}$/i;
+export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export function normalizeContactInput(value: string): string {
+  return value.trim().replace(/[\s()-]/g, '');
+}
+
+export function validateContactOrRef(refCode: string, contact: string): string | null {
+  const cleanRef = refCode.trim().toUpperCase();
+  const cleanContact = normalizeContactInput(contact);
+  if (!INTENTION_REF_REGEX.test(cleanRef)) {
+    return 'Enter a valid reference code (e.g., SFASQ-20261229-EET6).';
+  }
+  const validPhone = PH_MOBILE_REGEX.test(cleanContact);
+  const validEmail = EMAIL_REGEX.test(cleanContact);
+  if (!validPhone && !validEmail) {
+    return 'Enter a valid 11-digit PH mobile number (09XXXXXXXXX) or email address.';
+  }
+  return null;
+}
