@@ -187,6 +187,23 @@ const [sheetDate, setSheetDate] = useState<string>(() => getManilaTodayISO());
     }
   }
 
+  async function handleDeleteAnnouncement(id: string) {
+    const { error } = await (supabase.from('announcements') as never as {
+      delete: () => {
+        eq: (col: string, val: string) => Promise<{ error: { message: string } | null }>;
+      };
+    })
+      .delete()
+      .eq('id', id);
+
+    if (error) {
+      setStatusMessage(`Unable to delete advisory: ${error.message}`);
+      return;
+    }
+    setStatusMessage('Parish advisory deleted.');
+    await Promise.all([loadDashboardData(), onRefreshPublicData()]);
+  }
+
   async function handleCreateSchedule(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setStatusMessage(null);
@@ -605,13 +622,28 @@ const [sheetDate, setSheetDate] = useState<string>(() => getManilaTodayISO());
                       </details>
                     )}
                   </div>
-                  <button
+                  <div className="flex shrink-0 items-center gap-2">
+                    <button
                   type="button"
                   onClick={() => void handleToggleAnnouncement(item)}
                   className="rounded-lg border border-sandstone bg-linen px-3 py-1 text-xs font-semibold text-umber"
                 >
                   {item.is_published ? 'Published (Hide)' : 'Draft (Publish)'}
                 </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setPendingAction({
+                          type: 'delete',
+                          label: `Delete advisory "${item.title}"? This cannot be undone.`,
+                          run: () => handleDeleteAnnouncement(item.id),
+                        })
+                      }
+                      className="rounded-lg border border-red-300 bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-700 hover:bg-red-100"
+                    >
+                      Delete
+                    </button>
+                  </div>
                 </div>
               </div>
             ))}
