@@ -14,6 +14,7 @@ import type {
   MassSchedule,
   StaffProfile,
 } from '../../types/parish';
+import { ParishDropdown, ParishDatePicker, ParishTimePicker, parseScheduleMinutes } from '../../components/admin/ParishControls';
 
 interface StaffDashboardProps {
   profile: StaffProfile;
@@ -58,7 +59,6 @@ const [sheetDate, setSheetDate] = useState<string>(() => getManilaTodayISO());
   // New Schedule form state
   const [schedDayGroup, setSchedDayGroup] = useState<MassDayGroup>('Sunday');
   const [schedTime, setSchedTime] = useState('');
-  const [schedMinutes, setSchedMinutes] = useState(360);
   const [schedLang, setSchedLang] = useState<MassLanguage>('Filipino');
   const [schedNotes, setSchedNotes] = useState('');
 
@@ -205,7 +205,7 @@ const [sheetDate, setSheetDate] = useState<string>(() => getManilaTodayISO());
       day_group: schedDayGroup,
       day_order: dayOrderMap[schedDayGroup],
       mass_time: schedTime.trim(),
-      sort_minutes: Number(schedMinutes),
+      sort_minutes: parseScheduleMinutes(schedTime),
       language: schedLang,
       notes: schedNotes.trim(),
       is_active: true,
@@ -435,13 +435,7 @@ const [sheetDate, setSheetDate] = useState<string>(() => getManilaTodayISO());
             <label htmlFor="sheet_date" className="text-xs font-semibold text-umber">
               Filter Altar Sheet Date:
             </label>
-            <input
-              id="sheet_date"
-              type="date"
-              value={sheetDate}
-              onChange={(e) => setSheetDate(e.target.value)}
-              className="rounded-xl border border-sandstone bg-linen px-3 py-1.5 text-sm"
-            />
+            <ParishDatePicker value={sheetDate} onChange={setSheetDate} />
           </div>
           <AltarSheetPrint
             dateISO={sheetDate}
@@ -458,43 +452,28 @@ const [sheetDate, setSheetDate] = useState<string>(() => getManilaTodayISO());
             className="space-y-3 rounded-2xl border border-sandstone bg-linen p-5 lg:col-span-5"
           >
             <h2 className="font-editorial text-2xl font-semibold text-umber">Add Mass Slot</h2>
-            <select
+            <ParishDropdown<MassDayGroup>
+              ariaLabel="Mass day group"
               value={schedDayGroup}
-              onChange={(e) => setSchedDayGroup(e.target.value as MassDayGroup)}
-              className="w-full rounded-xl border border-sandstone bg-parchment px-3 py-2 text-sm"
-            >
-              <option value="Sunday">Sunday</option>
-              <option value="Monday">Monday</option>
-              <option value="Tuesday - Friday">Tuesday - Friday</option>
-              <option value="Saturday">Saturday</option>
-              <option value="Feast Day">Feast Day</option>
-            </select>
-            <input
-              type="text"
-              placeholder="Mass time (e.g. 6:00 AM)"
-              value={schedTime}
-              onChange={(e) => setSchedTime(e.target.value)}
-              required
-              className="w-full rounded-xl border border-sandstone bg-parchment px-3 py-2 text-sm"
+              onChange={setSchedDayGroup}
+              options={[
+                { value: 'Sunday', label: 'Sunday' },
+                { value: 'Monday', label: 'Monday' },
+                { value: 'Tuesday - Friday', label: 'Tuesday - Friday' },
+                { value: 'Saturday', label: 'Saturday' },
+                { value: 'Feast Day', label: 'Feast Day' },
+              ]}
             />
-            <input
-              type="number"
-              min={0}
-              max={1439}
-              placeholder="Sort minutes (0-1439)"
-              value={schedMinutes}
-              onChange={(e) => setSchedMinutes(Number(e.target.value))}
-              required
-              className="w-full rounded-xl border border-sandstone bg-parchment px-3 py-2 text-sm"
-            />
-            <select
+            <ParishTimePicker value={schedTime} onChange={setSchedTime} />
+<ParishDropdown<MassLanguage>
+              ariaLabel="Mass language"
               value={schedLang}
-              onChange={(e) => setSchedLang(e.target.value as MassLanguage)}
-              className="w-full rounded-xl border border-sandstone bg-parchment px-3 py-2 text-sm"
-            >
-              <option value="Filipino">Filipino</option>
-              <option value="English">English</option>
-            </select>
+              onChange={setSchedLang}
+              options={[
+                { value: 'Filipino', label: 'Filipino' },
+                { value: 'English', label: 'English' },
+              ]}
+            />
             <input
               type="text"
               placeholder="Notes"
@@ -554,16 +533,17 @@ const [sheetDate, setSheetDate] = useState<string>(() => getManilaTodayISO());
               minLength={3}
               className="w-full rounded-xl border border-sandstone bg-parchment px-3 py-2 text-sm"
             />
-            <select
+            <ParishDropdown<AnnouncementCategory>
+              ariaLabel="Advisory category"
               value={annCategory}
-              onChange={(e) => setAnnCategory(e.target.value as AnnouncementCategory)}
-              className="w-full rounded-xl border border-sandstone bg-parchment px-3 py-2 text-sm"
-            >
-              <option value="Parish Advisory">Parish Advisory</option>
-              <option value="Feast & Liturgy">Feast &amp; Liturgy</option>
-              <option value="Sacraments">Sacraments</option>
-              <option value="Pastoral Ministry">Pastoral Ministry</option>
-            </select>
+              onChange={setAnnCategory}
+              options={[
+                { value: 'Parish Advisory', label: 'Parish Advisory' },
+                { value: 'Feast & Liturgy', label: 'Feast & Liturgy' },
+                { value: 'Sacraments', label: 'Sacraments' },
+                { value: 'Pastoral Ministry', label: 'Pastoral Ministry' },
+              ]}
+            />
             <input
               type="text"
               placeholder="Short summary (10+ chars)"
@@ -603,19 +583,36 @@ const [sheetDate, setSheetDate] = useState<string>(() => getManilaTodayISO());
             {announcements.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center justify-between gap-3 rounded-xl border border-sandstone bg-parchment p-4 text-sm"
+                className="overflow-hidden rounded-xl border border-sandstone bg-parchment p-4 text-sm"
               >
-                <div>
-                  <p className="font-semibold text-umber">{item.title}</p>
-                  <p className="text-xs text-charcoal-muted">{item.category}</p>
-                </div>
-                <button
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0 flex-1">
+                    <p className="break-words font-semibold text-umber">{item.title}</p>
+                    <p className="text-xs text-charcoal-muted">
+                      {item.category}{(item as Announcement & { is_pinned_home?: boolean }).is_pinned_home ? ' \u00b7 Pinned on Home' : ''}
+                    </p>
+                    {item.summary && (
+                      <p className="mt-1.5 break-words text-xs text-charcoal">{item.summary}</p>
+                    )}
+                    {item.body && (
+                      <details className="mt-2">
+                        <summary className="cursor-pointer text-xs font-medium text-tullahan hover:underline">
+                          Preview bulletin body
+                        </summary>
+                        <p className="mt-1 whitespace-pre-line break-words rounded-lg bg-linen p-2.5 text-xs text-charcoal">
+                          {item.body}
+                        </p>
+                      </details>
+                    )}
+                  </div>
+                  <button
                   type="button"
                   onClick={() => void handleToggleAnnouncement(item)}
                   className="rounded-lg border border-sandstone bg-linen px-3 py-1 text-xs font-semibold text-umber"
                 >
                   {item.is_published ? 'Published (Hide)' : 'Draft (Publish)'}
                 </button>
+                </div>
               </div>
             ))}
           </div>
