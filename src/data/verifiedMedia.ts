@@ -131,7 +131,7 @@ export const VERIFIED_MEDIA: Record<ParishMediaId, ParishMediaItem> = {
   },
   'about-sanctuary-altar': {
     id: 'about-sanctuary-altar',
-    src: '/images/sections/about-sanctuary-altar.jpg',
+    src: '/images/sections/sfasqp_altar.jpeg',
     width: 1200,
     height: 800,
     category: 'architecture',
@@ -151,7 +151,7 @@ export const VERIFIED_MEDIA: Record<ParishMediaId, ParishMediaItem> = {
   },
   'feast-sta-quiteria-altar': {
     id: 'feast-sta-quiteria-altar',
-    src: '/images/sections/feast-sta-quiteria-altar.jpg',
+    src: '/images/sections/feast-sta-quiteria-sfasqp_altar.jpeg',
     width: 1000,
     height: 800,
     category: 'patrons',
