@@ -14,7 +14,7 @@ import {
 import ParishImage from '../components/ParishImage';
 import NextMassCard from '../components/NextMassCard';
 import { PUBLIC_GALLERY_MEDIA, type ParishMediaItem } from '../data/verifiedMedia';
-import { CLERGY_ROSTER, PARISH_INFO } from '../data/parishDirectory';
+import { PARISH_INFO } from '../data/parishDirectory';
 import type { Announcement, MassSchedule } from '../types/parish';
 
 interface HomeProps {
@@ -245,16 +245,32 @@ export default function Home({ schedules, announcements }: HomeProps) {
               <h2 className="font-editorial text-2xl font-semibold text-umber">
                 Pastoral Leadership (MSC)
               </h2>
-              <ul className="mt-3 space-y-3 text-sm">
-                {CLERGY_ROSTER.map((priest) => (
-                  <li key={priest.name} className="border-b border-sandstone/70 pb-2.5 last:border-none last:pb-0">
-                    <p className="font-semibold text-charcoal">{priest.name}</p>
-                    <p className="text-xs text-charcoal-muted">
-                      {priest.role} · {priest.congregation}
-                    </p>
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-4 space-y-3.5">
+                <div className="flex items-center gap-3 rounded-xl border border-sandstone/70 bg-linen p-2.5">
+                  <ParishImage
+                    mediaId="pastoral-fr-ramel-tapales"
+                    className="h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-umber-deep"
+                    imgClassName="h-full w-full object-cover object-top"
+                  />
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-charcoal">Rev. Fr. Ramel A. Tapales, MSC</p>
+                    <p className="text-xs text-charcoal-muted">Parish Priest · Missionaries of the Sacred Heart (MSC)</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3 rounded-xl border border-sandstone/70 bg-linen p-2.5">
+                  <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-parchment p-1.5">
+                    <ParishImage
+                      mediaId="parish-logo"
+                      className="h-full w-full"
+                      imgClassName="h-full w-full object-contain"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-charcoal">Rev. Fr. Richie Y. Estrada, MSC</p>
+                    <p className="text-xs text-charcoal-muted">Parochial Vicar · Seal placeholder pending portrait</p>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div className="rounded-2xl border border-sandstone bg-parchment p-6 shadow-sm">

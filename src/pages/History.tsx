@@ -164,9 +164,6 @@ export default function History() {
                       loading="lazy"
                       className="aspect-[4/3] w-full object-cover"
                     />
-                    <figcaption className="px-3.5 py-2.5 text-xs text-charcoal-muted">
-                      {media.caption}
-                    </figcaption>
                   </figure>
                 )}
               </article>

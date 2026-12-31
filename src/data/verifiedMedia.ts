@@ -13,6 +13,7 @@ export type ParishMediaId = | 'parish-logo'
   | 'about-church-facade'
   | 'interior-sanctuary'
   | 'about-sanctuary-altar'
+  | 'pastoral-fr-ramel-tapales'
   | 'feast-st-francis-altar'
   | 'feast-sta-quiteria-altar'
   | 'feast-sta-quiteria-venerated'
@@ -69,6 +70,16 @@ export interface ParishMediaItem {
 }
 
 export const VERIFIED_MEDIA: Record<ParishMediaId, ParishMediaItem> = {
+  'pastoral-fr-ramel-tapales': {
+    id: 'pastoral-fr-ramel-tapales',
+    src: '/images/sections/Fr.RamelTapalesMSC.jpeg',
+    width: 2494,
+    height: 1664,
+    category: 'patrons',
+    title: 'Rev. Fr. Ramel A. Tapales, MSC',
+    alt: 'Rev. Fr. Ramel A. Tapales, MSC celebrating liturgy at the parish sanctuary altar',
+    caption: 'Parish Priest — Missionaries of the Sacred Heart (MSC)',
+  },
   'parish-logo': {
     id: 'parish-logo',
     src: '/images/parish-logo.png',
