@@ -6,7 +6,6 @@ import {
   MapPin,
   Phone,
   Pin,
-  X,
   ChevronLeft,
   ChevronRight,
   ExternalLink,
@@ -14,6 +13,7 @@ import {
 import ParishImage from '../components/ParishImage';
 import NextMassCard from '../components/NextMassCard';
 import { PUBLIC_GALLERY_MEDIA, type ParishMediaItem } from '../data/verifiedMedia';
+import type { ParishMediaId } from '../data/verifiedMedia';
 import { PARISH_INFO } from '../data/parishDirectory';
 import type { Announcement, MassSchedule } from '../types/parish';
 
@@ -23,6 +23,15 @@ interface HomeProps {
 }
 
 export default function Home({ schedules, announcements }: HomeProps) {
+  const [pastoralLightboxId, setPastoralLightboxId] = useState<ParishMediaId | null>(null);
+  useEffect(() => {
+    if (!pastoralLightboxId) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPastoralLightboxId(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [pastoralLightboxId]);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   /* LIGHTBOX_KEYBOARD_NAV */
@@ -62,6 +71,22 @@ export default function Home({ schedules, announcements }: HomeProps) {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [lightboxIndex]);
+
+  /* HOME_LIGHTBOX_SCROLL_LOCK */
+  useEffect(() => {
+    if (pastoralLightboxId === null && lightboxIndex === null) return;
+    const prevOverflow = document.body.style.overflow;
+    const prevPaddingRight = document.body.style.paddingRight;
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    document.body.style.overflow = 'hidden';
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.body.style.paddingRight = prevPaddingRight;
+    };
+  }, [pastoralLightboxId, lightboxIndex]);
   const activePhoto: ParishMediaItem | null =
     lightboxIndex !== null ? PUBLIC_GALLERY_MEDIA[lightboxIndex] ?? null : null;
 
@@ -247,11 +272,18 @@ export default function Home({ schedules, announcements }: HomeProps) {
               </h2>
               <div className="mt-4 space-y-3.5">
                 <div className="flex items-center gap-3 rounded-xl border border-sandstone/70 bg-linen p-2.5">
-                  <ParishImage
-                    mediaId="pastoral-fr-ramel-tapales"
-                    className="h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-umber-deep"
-                    imgClassName="h-full w-full object-cover object-top"
-                  />
+                  <button
+                    type="button"
+                    onClick={() => setPastoralLightboxId('pastoral-fr-ramel-tapales')}
+                    className="group relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-umber-deep focus:outline-none focus:ring-2 focus:ring-gold"
+                    aria-label="View larger photo of Rev. Fr. Ramel A. Tapales, MSC"
+                  >
+                    <ParishImage
+                      mediaId="pastoral-fr-ramel-tapales"
+                      className="h-full w-full"
+                      imgClassName="h-full w-full object-cover object-top transition duration-200 group-hover:scale-105"
+                    />
+                  </button>
                   <div className="min-w-0">
                     <p className="text-sm font-semibold text-charcoal">Rev. Fr. Ramel A. Tapales, MSC</p>
                     <p className="text-xs text-charcoal-muted">Parish Priest · Missionaries of the Sacred Heart (MSC)</p>
@@ -265,6 +297,20 @@ export default function Home({ schedules, announcements }: HomeProps) {
                       imgClassName="h-full w-full object-contain"
                     />
                   </div>
+                  {/* RICHIE_LIGHTBOX_TODO: Uncomment once Rev. Fr. Richie Y. Estrada, MSC portrait is added to verifiedMedia.ts:
+                  <button
+                    type="button"
+                    onClick={() => setPastoralLightboxId('pastoral-fr-richie-estrada' as ParishMediaId)}
+                    className="group relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-umber-deep focus:outline-none focus:ring-2 focus:ring-gold"
+                    aria-label="View larger photo of Rev. Fr. Richie Y. Estrada, MSC"
+                  >
+                    <ParishImage
+                      mediaId={'pastoral-fr-richie-estrada' as ParishMediaId}
+                      className="h-full w-full"
+                      imgClassName="h-full w-full object-cover object-top transition duration-200 group-hover:scale-105"
+                    />
+                  </button>
+                  */} 
                   <div className="min-w-0">
                     <p className="text-sm font-semibold text-charcoal">Rev. Fr. Richie Y. Estrada, MSC</p>
                     <p className="text-xs text-charcoal-muted">Parochial Vicar · Seal placeholder pending portrait</p>
@@ -353,7 +399,7 @@ export default function Home({ schedules, announcements }: HomeProps) {
           role="dialog"
           aria-modal="true"
           aria-label={activePhoto.title}
-          className="!mt-0 fixed inset-0 z-50 flex items-center justify-center bg-charcoal/90 p-4 backdrop-blur-sm"
+          className="!mt-0 fixed inset-0 z-[9999] flex items-center justify-center bg-black/75 p-3 sm:p-4 backdrop-blur-[2px]"
         >
           <div className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-gold/40 bg-parchment shadow-2xl">
             <div className="flex items-center justify-between border-b border-sandstone px-5 py-3">
@@ -362,9 +408,9 @@ export default function Home({ schedules, announcements }: HomeProps) {
                 type="button"
                 onClick={() => setLightboxIndex(null)}
                 aria-label="Close image preview"
-                className="rounded-lg p-1.5 text-charcoal hover:bg-linen"
+                className="min-h-[40px] rounded-lg border border-sandstone bg-parchment px-3.5 py-1.5 text-xs font-semibold text-umber hover:bg-gold-tint"
               >
-                <X className="h-5 w-5" />
+                Close
               </button>
             </div>
             <ParishImage
@@ -384,7 +430,7 @@ export default function Home({ schedules, announcements }: HomeProps) {
                     )
                   }
                   aria-label="Previous photo"
-                  className="rounded-lg border border-sandstone bg-parchment p-2 text-umber hover:bg-gold-tint"
+                  className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-sandstone bg-parchment p-2 text-umber hover:bg-gold-tint"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -392,11 +438,44 @@ export default function Home({ schedules, announcements }: HomeProps) {
                   type="button"
                   onClick={() => setLightboxIndex((lightboxIndex + 1) % PUBLIC_GALLERY_MEDIA.length)}
                   aria-label="Next photo"
-                  className="rounded-lg border border-sandstone bg-parchment p-2 text-umber hover:bg-gold-tint"
+                  className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-sandstone bg-parchment p-2 text-umber hover:bg-gold-tint"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+      {pastoralLightboxId && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setPastoralLightboxId(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-[2px]"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-3xl overflow-hidden rounded-2xl border border-sandstone bg-linen shadow-2xl"
+          >
+            <div className="flex items-center justify-between border-b border-sandstone px-4 py-3">
+              <p className="font-editorial text-lg font-semibold text-umber">
+                Rev. Fr. Ramel A. Tapales, MSC
+              </p>
+              <button
+                type="button"
+                onClick={() => setPastoralLightboxId(null)}
+                className="rounded-lg border border-sandstone bg-parchment px-3 py-1 text-xs font-semibold text-umber hover:bg-gold-tint"
+              >
+                Close
+              </button>
+            </div>
+            <div className="bg-umber-deep p-3">
+              <ParishImage
+                mediaId={pastoralLightboxId}
+                className="max-h-[75vh] w-full"
+                imgClassName="mx-auto max-h-[72vh] w-auto object-contain"
+              />
             </div>
           </div>
         </div>

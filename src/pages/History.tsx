@@ -1,9 +1,12 @@
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { MapPin, Calendar, Church, Sparkles, BookOpen } from 'lucide-react';
 import { PARISH_INFO } from '../data/parishDirectory';
 import {
   VERIFIED_MEDIA,
   type ParishMediaId,
 } from '../data/verifiedMedia';
+import { ParishImage } from '../components/ParishImage';
 
 interface MilestoneItem {
   era: string;
@@ -57,6 +60,26 @@ const TIMELINE_MILESTONES: MilestoneItem[] = [
 ];
 
 export default function History() {
+  const [historyLightboxId, setHistoryLightboxId] = useState<string | null>(null);
+  useEffect(() => {
+    if (!historyLightboxId) return;
+    const prevOverflow = document.body.style.overflow;
+    const prevPaddingRight = document.body.style.paddingRight;
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    document.body.style.overflow = 'hidden';
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setHistoryLightboxId(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prevOverflow;
+      document.body.style.paddingRight = prevPaddingRight;
+    };
+  }, [historyLightboxId]);
   return (
     <div className="mx-auto max-w-6xl space-y-12 px-4 py-12 sm:px-6 lg:px-8">
       <header className="space-y-4 border-b border-sandstone pb-8">
@@ -143,34 +166,76 @@ export default function History() {
             return (
               <article
                 key={item.title}
-                className="grid gap-6 rounded-2xl border border-sandstone bg-linen p-6 shadow-editorial lg:grid-cols-12 lg:items-center"
+                className="grid gap-6 overflow-hidden rounded-2xl border border-sandstone bg-linen p-6 shadow-editorial md:grid-cols-12 md:items-center"
               >
-                <div className={media ? 'space-y-2 lg:col-span-7' : 'space-y-2 lg:col-span-12'}>
-                  <span className="inline-block rounded-full bg-tullahan-tint px-3 py-1 text-xs font-semibold text-tullahan">
+                <div className={media ? 'md:col-span-7' : 'md:col-span-12'}>
+                  <span className="inline-block rounded-full bg-gold-tint px-3 py-1 text-xs font-semibold text-umber">
                     {item.era}
                   </span>
-                  <h3 className="font-editorial text-2xl font-semibold text-umber">{item.title}</h3>
-                  <p className="text-sm leading-relaxed text-charcoal">{item.detail}</p>
-                  <p className="text-xs text-charcoal-muted">{item.sourceNote}</p>
+                  <h2 className="mt-3 font-editorial text-2xl font-semibold text-umber">
+                    {item.title}
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-charcoal-muted">
+                    {item.detail}
+                  </p>
+                  <p className="mt-3 text-xs text-charcoal-muted">
+                    {item.sourceNote}
+                  </p>
                 </div>
-
-                {media && (
-                  <figure className="overflow-hidden rounded-xl border border-sandstone bg-parchment lg:col-span-5">
-                    <img
-                      src={media.src}
-                      alt={media.alt}
-                      width={media.width}
-                      height={media.height}
-                      loading="lazy"
-                      className="aspect-[4/3] w-full object-cover"
-                    />
-                  </figure>
+                {media && item.mediaId && (
+                  <div className="md:col-span-5">
+                    <button
+                      type="button"
+                      onClick={() => setHistoryLightboxId(item.mediaId ?? null)}
+                      className="group block w-full overflow-hidden rounded-xl border border-sandstone bg-umber-deep text-left focus:outline-none focus:ring-2 focus:ring-gold"
+                      aria-label={`Open larger photograph: ${media.title || item.title}`}
+                    >
+                      <ParishImage
+                        mediaId={item.mediaId}
+                        className="aspect-[4/3] w-full"
+                        imgClassName="h-full w-full object-cover transition duration-200 group-hover:scale-105"
+                      />
+                    </button>
+                  </div>
                 )}
               </article>
             );
           })}
         </div>
       </section>
+      {historyLightboxId &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            onClick={() => setHistoryLightboxId(null)}
+            className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/75 p-4 backdrop-blur-[2px]"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-3xl overflow-hidden rounded-2xl border border-sandstone bg-linen shadow-2xl"
+            >
+              <div className="flex items-center justify-end border-b border-sandstone px-4 py-3">
+                <button
+                  type="button"
+                  onClick={() => setHistoryLightboxId(null)}
+                  className="rounded-lg border border-sandstone bg-parchment px-3 py-1 text-xs font-semibold text-umber hover:bg-gold-tint"
+                >
+                  Close
+                </button>
+              </div>
+              <div className="bg-umber-deep p-3">
+                <ParishImage
+                  mediaId={historyLightboxId as never}
+                  className="max-h-[75vh] w-full"
+                  imgClassName="mx-auto max-h-[72vh] w-auto object-contain"
+                />
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
     </div>
   );
 }

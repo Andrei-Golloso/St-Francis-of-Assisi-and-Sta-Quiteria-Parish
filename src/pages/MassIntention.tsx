@@ -575,8 +575,7 @@ export default function MassIntention({ schedules }: MassIntentionProps) {
               Parishioner Privacy Protection (RA 10173)
             </p>
             <p className="mt-2">
-              Submitted Mass intentions are protected by database Row-Level Security. Public
-              directory listing is disabled—only authorized parish office staff and holders of both
+              only authorized parish office staff and holders of both
               the unique <strong>SFASQ</strong> code and matching contact details can view a slip.
             </p>
           </section>
