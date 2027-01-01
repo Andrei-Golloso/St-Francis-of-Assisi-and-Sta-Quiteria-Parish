@@ -384,11 +384,8 @@ export default function Home({ schedules, announcements }: HomeProps) {
                 className="aspect-[4/3] w-full overflow-hidden bg-umber-deep"
                 imgClassName="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
               />
-              <div className="p-3.5">
-                <p className="font-editorial text-lg font-semibold text-umber">{photo.title}</p>
-                <p className="mt-0.5 line-clamp-2 text-xs text-charcoal-muted">{photo.caption}</p>
-              </div>
-            </button>
+              
+</button>
           ))}
         </div>
       </section>

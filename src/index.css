@@ -46,3 +46,26 @@
   table { width: 100%; border-collapse: collapse; }
   th, td { border-color: #B8B0A4 !important; }
 }
+
+:root {
+  --parish-canvas: #F7F4EE;
+  --parish-surface: #EFECE4;
+  --parish-ink: #1E1B18;
+  --parish-muted: #5C544B;
+  --parish-primary: #1F4D3A;
+  --parish-accent: #8C6239;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--parish-canvas);
+  color: var(--parish-ink);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, .font-editorial {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
